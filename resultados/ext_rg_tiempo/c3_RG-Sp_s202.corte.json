@@ -1,0 +1,14 @@
+{
+ "corte": "c3",
+ "red": "RG-Sp",
+ "semilla": 202,
+ "manifiesto": "e6ead642964d1befb707f5ece33a247f2147e3639cf88f9aa1bf80eebe2162f7",
+ "sha_pesos": "37affbe8910168b0c7e63a7b2d4bf767cca935fe18ead4f1c0c533219a7d11a1",
+ "datos": {
+  "filas_fin.npz": "7b18990c63e6bc67ce623442fea85ff2016bad35b36f7bd2ca55315eb0bc9a12",
+  "X21.npy": "83ebf5f5789e249ab7d5def9835d2a4662446996f9f6e46a89a0396884b6c4dc",
+  "fino2.npy": "9d07f7633685875fdc06e9e25c32d585c3535c55b0fde067a70cfd78bc4b479f",
+  "qf.npy": "e6ce5f024ef04f4f83ffd64b477eef1ef9a2e32a6421fe1485b3654740898d58"
+ },
+ "hora": "23/12/2026 23:18:53"
+}

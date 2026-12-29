@@ -1,0 +1,64 @@
+{
+ "filas": 200000,
+ "dias": 28,
+ "proporcion_subidas": 0.493075,
+ "RG": {
+  "auc": 0.86424,
+  "exactitud": 0.77557,
+  "exactitud_balanceada": 0.77567,
+  "f1": 0.77479,
+  "mcc": 0.55134,
+  "brier": 0.15033,
+  "log_loss": 0.45775,
+  "ece": 0.01121,
+  "auc_min_max_semilla": [
+   0.86405,
+   0.8644
+  ],
+  "auc_dia_min_media_max": [
+   0.7356,
+   0.8738,
+   0.9533
+  ]
+ },
+ "GRU": {
+  "auc": 0.86466,
+  "exactitud": 0.77592,
+  "exactitud_balanceada": 0.776,
+  "f1": 0.7749,
+  "mcc": 0.55197,
+  "brier": 0.15014,
+  "log_loss": 0.45734,
+  "ece": 0.01352,
+  "auc_min_max_semilla": [
+   0.86438,
+   0.86501
+  ],
+  "auc_dia_min_media_max": [
+   0.7355,
+   0.8742,
+   0.9541
+  ]
+ },
+ "CS10": {
+  "auc": 0.85547,
+  "exactitud": 0.76752,
+  "exactitud_balanceada": 0.76754,
+  "f1": 0.76545,
+  "mcc": 0.53504,
+  "brier": 0.15506,
+  "log_loss": 0.4705,
+  "ece": 0.00642,
+  "auc_min_max_semilla": [
+   0.85545,
+   0.85549
+  ],
+  "auc_dia_min_media_max": [
+   0.7246,
+   0.8655,
+   0.9472
+  ]
+ },
+ "dias_RG>CS10": 28,
+ "dias_RG>GRU": 9
+}

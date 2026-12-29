@@ -1,0 +1,26 @@
+{
+ "red": "gru",
+ "tarea": "lejano",
+ "p": 0.8,
+ "semilla": 20269002,
+ "parametros": 11341,
+ "puntos": [
+  {
+   "pasos": 4000,
+   "N": 128000,
+   "acierto_regla": 0.5011500120162964,
+   "acierto_ruidosa": 0.4989500045776367,
+   "auc_ruidosa": 0.5004732217083304,
+   "auc_regla": 0.5016162436365482
+  },
+  {
+   "pasos": 12500,
+   "N": 400000,
+   "acierto_regla": 0.49924999475479126,
+   "acierto_ruidosa": 0.5009499788284302,
+   "auc_ruidosa": 0.5015010354187379,
+   "auc_regla": 0.49647267206351214
+  }
+ ],
+ "pared_s": 253.6
+}

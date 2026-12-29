@@ -1,0 +1,8 @@
+{
+ "modelo": "ET",
+ "filas": 1000000,
+ "variables": 113,
+ "auc_parada": 0.8570008670736459,
+ "min": 2.1,
+ "sha": "33416ee9de7e475ecc99c64b2298709e857b8e9c6bf1dabbde0f099508635cff"
+}

@@ -1,0 +1,70 @@
+[
+ {
+  "dia": "2024-01-13",
+  "corte_s": 21600.5,
+  "modo": "truncar",
+  "filas_comparadas": 21601,
+  "identicas": {
+   "X": true,
+   "mid": true,
+   "bid": true,
+   "ask": true,
+   "edad": true,
+   "T": true
+  },
+  "todo_identico": true,
+  "filas_posteriores_que_cambian(esperado>0 en truncar)": 64800,
+  "segundos": 166.6
+ },
+ {
+  "dia": "2024-01-13",
+  "corte_s": 21600.5,
+  "modo": "envenenar",
+  "filas_comparadas": 21601,
+  "identicas": {
+   "X": true,
+   "mid": true,
+   "bid": true,
+   "ask": true,
+   "edad": true,
+   "T": true
+  },
+  "todo_identico": true,
+  "filas_posteriores_que_cambian(esperado>0 en truncar)": 64800,
+  "segundos": 300.8
+ },
+ {
+  "dia": "2024-01-13",
+  "corte_s": 64800.0,
+  "modo": "truncar",
+  "filas_comparadas": 64801,
+  "identicas": {
+   "X": true,
+   "mid": true,
+   "bid": true,
+   "ask": true,
+   "edad": true,
+   "T": true
+  },
+  "todo_identico": true,
+  "filas_posteriores_que_cambian(esperado>0 en truncar)": 21600,
+  "segundos": 222.6
+ },
+ {
+  "dia": "2024-01-13",
+  "corte_s": 64800.0,
+  "modo": "envenenar",
+  "filas_comparadas": 64801,
+  "identicas": {
+   "X": true,
+   "mid": true,
+   "bid": true,
+   "ask": true,
+   "edad": true,
+   "T": true
+  },
+  "todo_identico": true,
+  "filas_posteriores_que_cambian(esperado>0 en truncar)": 21600,
+  "segundos": 323.1
+ }
+]

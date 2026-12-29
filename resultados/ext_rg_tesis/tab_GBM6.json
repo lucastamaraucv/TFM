@@ -1,0 +1,8 @@
+{
+ "modelo": "GBM6",
+ "filas": 4035089,
+ "variables": 113,
+ "auc_parada": 0.8625053689116691,
+ "min": 8.9,
+ "sha": "6fdda6542f8bd47ced208a77e5784c980e45a9500a61ceb38fdd20554a6cfa94"
+}

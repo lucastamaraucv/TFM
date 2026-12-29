@@ -1,0 +1,1 @@
+24/12/2026 14:15:22 Peru. Regla y programa fijados antes de que exista EVALUACION_ETAPA2.json (sin resultados de la GRU en los 84 días). 6bcca9896ddbe316052c157af5c2ff7b399410d9d6b50bfcfb5360334d66f5e6 *SHA256SUMS.txt

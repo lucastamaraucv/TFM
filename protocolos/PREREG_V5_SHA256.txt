@@ -1,0 +1,12 @@
+0b064ab7576d4a73a1223c9526db00aa2fbfe57fe54a4717c5af405c21bab7a0 *PREREG_V5_DIAS_NO_USADOS_1S.md
+00eea40bbf8fd8896e118e6ad351dd79efa22a9b9c5a04625c87ab3ebcba023e *C:/tscmp/v5/construir_impares.py
+57f97a26ec744fd6c7040c62bfe94a580d845abb983db73c8feb0e866a6b190b *C:/tscmp/v5/code/cloud/seg_fase0.py
+70adb3c7dcd3727a4d02c16771d512e82da70ca7dbef75213632398e4dc5bf1e *C:/tscmp/v5/code/web_monitor/libro_artefactos.py
+
+# ENMIENDA 1 (27/11/2026 18:30): corrección técnica de construir_impares.py
+sha256 anterior: 00eea40bbf8fd8896e118e6ad351dd79efa22a9b9c5a04625c87ab3ebcba023e
+sha256 nuevo:    75547269bdc3284f2ab13f26852357337c80c6ed2d99f0d50f63ab1c8b3fee49
+Motivo: error de impresión (KeyError) al devolver el resultado de un día excluido; se corrigió y se añadió la omisión de días ya excluidos. No cambia ninguna regla de construcción ni de exclusión. No se ha puntuado ningún modelo.
+4dc2c36e9aee738c8d10d0e1d0e506153ca3e8c69b0bcd381d6a099afb264aab *C:/tscmp/v5/paso7_evaluar_v5.py
+3c3fb83a5cb17245bcd1f494254cab76e0b3ae0934338972748400b252155be5 *C:/tscmp/out/V5_inventario_construido.txt
+47066d374871eb8451600cb9165b5b047c53a4b261809c52ef7e1e5c51b5a455 *PREREG_V5_DIAS_NO_USADOS_1S.md

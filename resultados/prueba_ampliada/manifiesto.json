@@ -1,0 +1,33 @@
+{
+ "dias_validos_total": 291,
+ "embargo_dias_presentes": [
+  "2024-01-14"
+ ],
+ "tramos": {
+  "entrenamiento": {
+   "dias": 204,
+   "dias_pares": 102,
+   "dias_intercalados": 102,
+   "desde": "2023-05-16",
+   "hasta": "2023-12-10",
+   "filas_elegibles": 4035089
+  },
+  "validacion": {
+   "dias": 28,
+   "dias_pares": 15,
+   "dias_intercalados": 13,
+   "desde": "2023-12-12",
+   "hasta": "2024-01-13",
+   "filas_elegibles": 861700
+  },
+  "prueba": {
+   "dias": 58,
+   "dias_pares": 29,
+   "dias_intercalados": 29,
+   "desde": "2024-01-15",
+   "hasta": "2024-03-30",
+   "filas_elegibles": 2190986
+  }
+ },
+ "suma_tramos_mas_embargo": 291
+}

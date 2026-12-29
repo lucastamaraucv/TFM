@@ -1,0 +1,14 @@
+{
+ "presente": 14672,
+ "lectura final": 673,
+ "entrada de la memoria al presente": 11520,
+ "compuertas y dirección": 2786,
+ "memoria 1 s: entrada": 960,
+ "memoria 1 s: olvido": 4120,
+ "memoria 1 s: recurrencia de corriente": 3200,
+ "memoria 1 s: atención": 6084,
+ "memoria 100 ms: entrada": 680,
+ "memoria 100 ms: olvido": 3840,
+ "memoria 100 ms: recurrencia de corriente": 3200,
+ "memoria 100 ms: atención": 6084
+}

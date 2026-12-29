@@ -1,0 +1,8 @@
+{
+ "modelo": "LOG",
+ "filas": 1000000,
+ "variables": 113,
+ "auc_parada": 0.8486846501734893,
+ "min": 0.1,
+ "sha": "8b49169785404a6fd57f9eba0bdfa1da93d4f4543aec13fb11e37a8a55ce9f29"
+}

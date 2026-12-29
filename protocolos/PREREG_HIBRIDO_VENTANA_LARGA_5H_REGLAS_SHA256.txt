@@ -1,0 +1,2 @@
+Reglas de la red híbrida congeladas antes de ver tiempos del humo: 2026-12-02 18:56:50 -0500
+23a5df3a2de235d5a57b7e9e51d64f5a8a9344cc3a8229584871825f4382ed19 *DISENO_HIBRIDO_VENTANA_LARGA_5H.md

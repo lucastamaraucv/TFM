@@ -1,0 +1,93 @@
+{
+ "auc_por_semilla": {
+  "94101": 0.7668218612670898,
+  "94102": 0.7586609125137329,
+  "94103": 0.7586267590522766
+ },
+ "medias": {
+  "auc": 0.7613698442776998,
+  "auc_P": 0.901336669921875,
+  "auc_H": 0.5163176854451498,
+  "auc_N": 0.5014351407686869,
+  "auc_z0": 0.7579073111216227,
+  "pos_aporte": 0.055102832751261155,
+  "pos_atencion_media": 0.04833970840955707,
+  "corr_lambda": 0.08208601501866232,
+  "lambda_P": 0.059928683974211104,
+  "lambda_H": 0.0889024684826533,
+  "lambda_N": 0.07758016549147821,
+  "signo_recuperado": 0.48973333333333335,
+  "desv_N": 0.041258569806814194
+ },
+ "criterios": {
+  "94101": {
+   "auc>=0,850": false,
+   "P>=0,870": true,
+   "H>=0,850": false,
+   "N en 0,48-0,52": true,
+   "localiza por aporte>=70%": false,
+   "corr perilla>=0,50": false,
+   "lambda H-P>=0,20": false,
+   "signo>=90%": false,
+   "desv N<=0,10": true,
+   "compuerta H-P>=0,10 en alguna cabeza": true
+  },
+  "94102": {
+   "auc>=0,850": false,
+   "P>=0,870": true,
+   "H>=0,850": false,
+   "N en 0,48-0,52": true,
+   "localiza por aporte>=70%": false,
+   "corr perilla>=0,50": false,
+   "lambda H-P>=0,20": false,
+   "signo>=90%": false,
+   "desv N<=0,10": true,
+   "compuerta H-P>=0,10 en alguna cabeza": true
+  },
+  "94103": {
+   "auc>=0,850": false,
+   "P>=0,870": true,
+   "H>=0,850": false,
+   "N en 0,48-0,52": true,
+   "localiza por aporte>=70%": false,
+   "corr perilla>=0,50": false,
+   "lambda H-P>=0,20": false,
+   "signo>=90%": false,
+   "desv N<=0,10": true,
+   "compuerta H-P>=0,10 en alguna cabeza": false
+  }
+ },
+ "semillas_que_cumplen_todo": 0,
+ "compuertas_H_menos_P_por_cabeza": {
+  "94101": [
+   -0.0862719863653183,
+   0.21482661366462708,
+   0.461566299200058,
+   0.0
+  ],
+  "94102": [
+   0.0,
+   -0.0874302878510207,
+   -0.00029540201649069786,
+   0.1688643991947174
+  ],
+  "94103": [
+   -1.3875014701625332e-05,
+   0.0,
+   0.0,
+   0.0
+  ]
+ },
+ "intervencion_auc_H": {
+  "auc_H_uniformes": 0.5113238096237183,
+  "auc_H_permutados": 0.5117717782656351
+ },
+ "referencia_21-12 (otros datos del mismo generador)": {
+  "CTX": 0.8823818365732828,
+  "CTX-R": 0.7776930530865988,
+  "A1": 0.8539520502090454,
+  "LSTM": 0.778068741162618,
+  "GRU": 0.7783871293067932
+ },
+ "PASA_SINTETICO": false
+}

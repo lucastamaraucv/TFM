@@ -1,0 +1,55 @@
+{
+  "alcance": "Comparación descriptiva adicional. Los modelos tabulares se ajustan en el tramo ampliado con los hiperparámetros históricos.",
+  "filas_evaluadas": 200000,
+  "dias_prueba": 58,
+  "semilla_muestreo_prueba": 20261201,
+  "filas_sha256": "407ba7555e8ab956bdf69d5786a1d83b992d9c9deacef8716ff1e4aba9035883",
+  "evaluador_sha256": "5094d68882f4e026e34662c2cc3ada0669594501d1caa198cc2cc37874e9ddee",
+  "rutinas_datos_sha256": "f04985d069319c6bfc2d9ac9973b4526a54961a716ab5c63202586a665182464",
+  "manifiesto_sha256": "e82422d51ee2769ab75690313bb0163121a6071e1b9d250922030684d47ddcf1",
+  "escalado_sha256": "af649cb9bfcab00b6b66b9d529423a13da6a6d090d7f7efcba9cca9cfc754bf0",
+  "script_sha256": "f033585a31746961f3e2064c0877647bddb1074b874ad5a4e5f0bf7c9dc03d46",
+  "filas_ajuste_logistica": 300000,
+  "semilla_muestreo_ajuste": 20261022,
+  "auc": {
+    "obi": 0.8024007507848602,
+    "logistica": 0.8040015945712954,
+    "extratrees": 0.8174872103083644
+  },
+  "semillas_extratrees": [
+    20261022,
+    20262022,
+    20263022,
+    20264022,
+    20265022
+  ],
+  "filas_ajuste_extratrees": 150000,
+  "auc_atencion": 0.8190827614413498,
+  "replicas": 10000,
+  "semilla_bootstrap": 20261201,
+  "resultado_final_sha256": "80f747ccd8e54333e0de39bcb38fbf72138156b6d222758cf3d18d6a60ee3b0e",
+  "ensamble_sha256": "f72bd30fb3019242c7ee32c7c25cdccf013e62c88ace11d6694db762a749ad62",
+  "diferencias": {
+    "obi": {
+      "delta_auc": 0.016682010656489665,
+      "ic95_por_dias": [
+        0.01473459642261166,
+        0.018493538815360852
+      ]
+    },
+    "logistica": {
+      "delta_auc": 0.015081166870054452,
+      "ic95_por_dias": [
+        0.013452972340475013,
+        0.016615703883187824
+      ]
+    },
+    "extratrees": {
+      "delta_auc": 0.0015955511329854843,
+      "ic95_por_dias": [
+        0.0012295011405258989,
+        0.001957159898232824
+      ]
+    }
+  }
+}

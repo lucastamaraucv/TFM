@@ -1,0 +1,121 @@
+{
+  "protocolo_sha256": "9cdbd0f9cde18d4382d181bf6d819d995b1ed60e2695e90ca97ef8ba50909208",
+  "filas_por_semilla": 8192,
+  "lote": 128,
+  "semilla_base_permutacion": 12345,
+  "por_semilla": {
+    "20261022": {
+      "auc": {
+        "aprendidos": 0.8509479240158535,
+        "uniformes": 0.7735563104570751,
+        "permutados": 0.6791801280669861,
+        "anulada": 0.7833480428845266
+      },
+      "caida": {
+        "aprendidos": 0.0,
+        "uniformes": 0.07739161355877844,
+        "permutados": 0.17176779594886737,
+        "anulada": 0.06759988113132687
+      },
+      "pesos_sha256": "e89a1895c4bcc330d48476a29a21ca461e3bab5f571e8ffefb6fc73de12ab0d7"
+    },
+    "20262022": {
+      "auc": {
+        "aprendidos": 0.8512179120902377,
+        "uniformes": 0.7835041101794565,
+        "permutados": 0.6496620380016114,
+        "anulada": 0.8111393776920938
+      },
+      "caida": {
+        "aprendidos": 0.0,
+        "uniformes": 0.06771380191078114,
+        "permutados": 0.2015558740886263,
+        "anulada": 0.040078534398143906
+      },
+      "pesos_sha256": "04c18cfe45347497ffe2196d3f1631abbac62680b3521c86366686eaf1a6c305"
+    },
+    "20263022": {
+      "auc": {
+        "aprendidos": 0.8514854858309913,
+        "uniformes": 0.7838526386133021,
+        "permutados": 0.6402177311642483,
+        "anulada": 0.8044351606858258
+      },
+      "caida": {
+        "aprendidos": 0.0,
+        "uniformes": 0.06763284721768914,
+        "permutados": 0.21126775466674297,
+        "anulada": 0.047050325145165495
+      },
+      "pesos_sha256": "e62fa5cb2487bd4c3fafbb8abec7e8fc23365608e9d234b32d38f7aece89db39"
+    },
+    "20264022": {
+      "auc": {
+        "aprendidos": 0.8509868216132339,
+        "uniformes": 0.7535763583681847,
+        "permutados": 0.6641434793766727,
+        "anulada": 0.7967542712095483
+      },
+      "caida": {
+        "aprendidos": 0.0,
+        "uniformes": 0.0974104632450492,
+        "permutados": 0.18684334223656118,
+        "anulada": 0.054232550403685575
+      },
+      "pesos_sha256": "988339918d43bd1d5f7f1af621e0da63a7c55c535e38dbbf268beac1ca7f1350"
+    },
+    "20265022": {
+      "auc": {
+        "aprendidos": 0.8512013992404686,
+        "uniformes": 0.7786104347499511,
+        "permutados": 0.6585592151090787,
+        "anulada": 0.7997990141769075
+      },
+      "caida": {
+        "aprendidos": 0.0,
+        "uniformes": 0.0725909644905175,
+        "permutados": 0.1926421841313899,
+        "anulada": 0.051402385063561096
+      },
+      "pesos_sha256": "eaa9dccf15f23b6dc20e5ea6753f668bd84e468340a6681ae8a396b1f24dc287"
+    }
+  },
+  "resumen": {
+    "auc": {
+      "aprendidos": {
+        "media": 0.8511679085581572,
+        "desviacion_muestral": 0.0002154431385059283
+      },
+      "uniformes": {
+        "media": 0.774619970473594,
+        "desviacion_muestral": 0.012490585329617426
+      },
+      "permutados": {
+        "media": 0.6583525183437194,
+        "desviacion_muestral": 0.014762809985263515
+      },
+      "anulada": {
+        "media": 0.7990951733297803,
+        "desviacion_muestral": 0.010338346768443227
+      }
+    },
+    "caida": {
+      "aprendidos": {
+        "media": 0.0,
+        "desviacion_muestral": 0.0
+      },
+      "uniformes": {
+        "media": 0.07654793808456309,
+        "desviacion_muestral": 0.012340332162296373
+      },
+      "permutados": {
+        "media": 0.19281539021443755,
+        "desviacion_muestral": 0.014963141331292893
+      },
+      "anulada": {
+        "media": 0.05207273522837659,
+        "desviacion_muestral": 0.010189355811659091
+      }
+    }
+  }
+}

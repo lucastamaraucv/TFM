@@ -1,0 +1,3 @@
+# Etapa 2, escrita antes de conocer la etapa 1: 23/12/2026 21:02
+1d3faba367d98ac60759727492da470dd3983f6196038325288e76908ad97a7b *tabulares_corte.py
+120dc30e1a558f19b9d39b5bd35fb54d82facd601c3ce752696b299911d5b9c1 *evaluar_etapa2.py

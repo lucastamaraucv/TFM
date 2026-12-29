@@ -1,0 +1,51 @@
+{
+ "meses_comparados": [
+  "2023-11",
+  "2023-12",
+  "2024-01",
+  "2024-02"
+ ],
+ "excluidos_en_esos_meses": {
+  "n": 29,
+  "vol_realizada_mediana": 0.02530299113375344,
+  "rango_rel_mediana": 0.03866207922269621,
+  "operaciones_mediana": 1290396.0,
+  "tam_bookTicker_MB_mediana": 238.5,
+  "tam_aggTrades_MB_mediana": 16.0
+ },
+ "validos_en_esos_meses": {
+  "n": 92,
+  "vol_realizada_mediana": 0.021489687095006968,
+  "rango_rel_mediana": 0.03153306086387575,
+  "operaciones_mediana": 973192.5,
+  "tam_bookTicker_MB_mediana": 150.2,
+  "tam_aggTrades_MB_mediana": 12.05
+ },
+ "racha_04_21_feb_2024": {
+  "n": 18,
+  "vol_realizada_mediana": 0.0191310124569528,
+  "rango_rel_mediana": 0.02963604064971636,
+  "operaciones_mediana": 990469.5,
+  "tam_bookTicker_MB_mediana": 274.9,
+  "tam_aggTrades_MB_mediana": 12.45
+ },
+ "validos_feb_2024_fuera_de_racha": {
+  "n": 11,
+  "vol_realizada_mediana": 0.022382957714795097,
+  "rango_rel_mediana": 0.02254581302874763,
+  "operaciones_mediana": 1022666.0,
+  "tam_bookTicker_MB_mediana": 251.2,
+  "tam_aggTrades_MB_mediana": 12.7
+ },
+ "todos_320_tam_bookTicker_MB": {
+  "excluidos_mediana": 238.5,
+  "validos_mediana": 132.2
+ },
+ "n_excluidos_por_mes": {
+  "2023-11": 2,
+  "2023-12": 8,
+  "2024-01": 1,
+  "2024-02": 18
+ },
+ "nota": "descriptivo; la causa del defecto del fichero no se determina con estas medidas"
+}

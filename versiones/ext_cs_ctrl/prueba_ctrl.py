@@ -1,0 +1,5 @@
+import sys; sys.path.insert(0, 'C:/tscmp/ext_cs_ctrl'); import numpy as np, torch, red_ctrl as RC, red_cs as C
+q = np.load('C:/tscmp/ext_cs/cuantiles_cs.npy'); x = torch.randn(64, 32, 10); y = (torch.rand(64) > .5).float(); torch.manual_seed(7); cs = C.hacer('CS', q)
+for n, esp in (('CS-S', 6881), ('CS-Sp', 10961)):
+    torch.manual_seed(7); r = RC.hacer(n, q); np_ = sum(p.numel() for p in r.parameters()); com = [k for k, v in r.named_parameters() if k in dict(cs.named_parameters())]; ig = all(torch.equal(dict(r.named_parameters())[k], dict(cs.named_parameters())[k]) for k in com); r.calibrar(torch.randn(256, 10)); l = RC.perdida_cs(r, x, y); l.backward(); g = [k for k, p in r.named_parameters() if p.grad is None or float(p.grad.abs().sum()) == 0]
+    x2 = x.clone(); x2[:, :25] += 3; o, o2 = r(x, audit=True), r(x2, audit=True); print(n, 'parametros', np_, np_ == esp, '| comunes iguales a CS', ig, len(com), '| sin gradiente', g, '| audit = normal', torch.equal(o['z'], r(x)), '| z0 no depende del pasado', torch.equal(o['z0'], o2['z0']))

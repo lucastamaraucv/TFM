@@ -1,0 +1,4 @@
+# 24/12/2026 15:45:00 hora de Perú
+1fe8d4e5f16a7dd3e260a42d3ad19ef230c47198515b15e25e083947dd3c8de3 *C:/tscmp/ext_pista/01_cambio_21_redes.md
+9aebcc7ae7fa8d2d380332d7e3ed532183abcdcccee9b297d79410695fd2dc69 *C:/tscmp/ext_pista/lanzar_21.py
+e3545b4dc8fb4023733e8812fbee3fd8a83aabaf1b49a4cbf8cd5d584479457b *C:/tscmp/ext_pista/evaluar_21.py

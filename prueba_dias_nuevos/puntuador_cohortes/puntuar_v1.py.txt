@@ -1,0 +1,279 @@
+"""Puntuador único de las cuatro cohortes selladas (04/12, 20/12 A1, 22/12 TS-LIF-CTX y 22/12 TS-LIF-CTX-S).
+
+  puntuar.py verificar               huellas de protocolos, código y pesos, y carga estricta de cada red. No toca datos.
+  puntuar.py cobertura <cohorte>     cuenta días válidos leyendo solo t_ms y valido1.
+  puntuar.py ensayo <cohorte> [filas_por_dia]   todo el recorrido con días de desarrollo de 2023-24. Nunca lee la cohorte.
+  puntuar.py abrir <cohorte>         apertura única. Se niega fuera de fecha, sin 40 días o sin DECISIONES.json del autor.
+
+Cohortes: 04-12, A1, CTX, CS. La contraseña de PostgreSQL se recibe solo por PGPASSWORD en el proceso."""
+import sys, os, re, json, time, hashlib, datetime as dt
+from concurrent.futures import ProcessPoolExecutor
+AQUI = 'C:/tscmp/puntuador_cohortes'; sys.path[:0] = [AQUI]
+import numpy as np
+import reglas as G
+
+O = 'C:/tscmp/out/'; S5 = (20261022, 20262022, 20263022, 20264022, 20265022); ESC = O + 'todos/A_s20261022/escalado.npz'
+SHA_ESC = 'af649cb9bfcab00b6b66b9d529423a13da6a6d090d7f7efcba9cca9cfc754bf0'
+CARPETA = {'A0': 'todos/A', 'S': 'todos/S', 'Sp': 'todos/Sp', 'A1': 'ext_r43/A1', 'LSTM': 'todos_comparadores/LSTM', 'GRU': 'todos_comparadores/GRU', 'CTX': 'ext_ctx/CTX',
+           'CTX-R': 'ext_ctx/CTX-R', 'LSTM36-P': 'ext_ctx/LSTM36-P', 'CS': 'ext_cs/CS', 'CS-R': 'ext_cs/CS-R', 'CS-B': 'ext_cs/CS-B'}
+PD = 'C:/tscmp/repo_TS_LIF/protocolos/datos_nuevos/PROTOCOLO_COHORTE_NUEVA_04-12.md'
+COH = {  # desde = primer día UTC de la cohorte; abre y limite = medianoche UTC
+    '04-12': dict(prot=PD, sello=PD + '.sha256', desde='2026-12-05', abre='2027-01-14', limite='2027-01-16', redes=('A0', 'S', 'Sp'), previas=()),
+    'A1': dict(prot='C:/tscmp/ext_cohorte_a1/PROTOCOLO_COHORTE_A1_20-12.md', sello='C:/tscmp/ext_cohorte_a1/SHA256_PROTOCOLO_COHORTE_A1.txt', desde='2026-12-21', abre='2027-01-30',
+               limite='2027-02-20', redes=('A1', 'A0', 'LSTM', 'GRU'), previas=('04-12',)),
+    'CTX': dict(prot='C:/tscmp/ext_cohorte_ctx/PROTOCOLO_COHORTE_CTX_22-12.md', sello='C:/tscmp/ext_cohorte_ctx/SHA256_PROTOCOLO_COHORTE_CTX.txt', desde='2026-12-23', abre='2027-02-01',
+                limite='2027-02-05', redes=('CTX', 'CTX-R', 'A1', 'A0', 'LSTM', 'GRU', 'LSTM36-P'), previas=('04-12', 'A1')),
+    'CS': dict(prot='C:/tscmp/ext_cohorte_cs/PROTOCOLO_COHORTE_CS_22-12.md', sello='C:/tscmp/ext_cohorte_cs/SHA256_PROTOCOLO_COHORTE_CS.txt', desde='2026-12-24', abre='2027-02-02',
+               limite='2027-02-05', redes=('CS', 'CS-R', 'CS-B', 'CTX', 'A1', 'A0', 'CTX-R', 'LSTM', 'GRU', 'LSTM36-P'), previas=('04-12', 'A1', 'CTX'))}
+N_DIAS = 40
+# (a, b, media mínima, semillas mínimas, límite inferior que hay que superar)
+CONTRASTES = {'A1': (95., 20270130, [('A1', 'A0', .0005, 4, 0.)]),
+              'CTX': (100*(1 - .05/3), 20270201, [('CTX', 'A1', .001, 4, 0.), ('CTX', 'A0', .001, 4, 0.), ('CTX', 'CTX-R', None, None, -.0005)]),
+              'CS': (98.75, 20270202, [('CS', 'A1', .001, 4, 0.), ('CS', 'A0', .001, 4, 0.), ('CS', 'CS-B', None, 4, 0.), ('CS', 'CS-R', None, None, -.0005)])}
+sha = lambda f: hashlib.sha256(open(f, 'rb').read()).hexdigest()
+log = lambda *a: print(time.strftime('%H:%M:%S'), *a, flush=True)
+dia_n = lambda s: (dt.date.fromisoformat(s) - dt.date(1970, 1, 1)).days
+dia_s = lambda k: str(dt.date(1970, 1, 1) + dt.timedelta(days=int(k)))
+
+
+def guardar(f, r):
+    with open(f + '.tmp', 'w', encoding='utf-8') as a: json.dump(r, a, indent=1, ensure_ascii=False)
+    os.replace(f + '.tmp', f)
+
+
+# --------------------------------------------------------------------------------------------- sellos y redes
+def huellas(c):
+    """{(red, semilla): SHA-256 de pesos.pt} leído de los protocolos sellados."""
+    nom = {'La red con atención': 'A0', 'La red base': 'S', 'La red de control': 'Sp'}; R = {}
+    def tabla(prot):
+        for l in open(prot, encoding='utf-8'):
+            p = [x.strip().strip('`') for x in l.strip().strip('|').split('|')]
+            if not l.startswith('|') or len(p) < 3 or not re.fullmatch(r'\d{8}', p[1]): continue
+            h = [x for x in p[2:] if re.fullmatch(r'[0-9a-f]{64}', x)]; n = re.sub(r'\s*\(.*', '', p[0]); n = nom.get(n, n)
+            if h: yield n, int(p[1]), h[0], p[2]
+    for prot in ([PD] if c == 'A1' else []) + [COH[c]['prot']]:
+        for n, s, h, carp in tabla(prot):
+            if n not in COH[c]['redes']: continue
+            if not re.fullmatch(r'[0-9a-f]{64}', carp): assert re.split(r'[\\/]', carp)[-1] == CARPETA[n].split('/')[-1] + f'_s{s}', (c, n, s, carp)
+            assert R.setdefault((n, s), h) == h, ('dos huellas distintas', n, s)
+    assert set(R) == {(n, s) for n in COH[c]['redes'] for s in S5}, (c, 'faltan redes', {(n, s) for n in COH[c]['redes'] for s in S5} - set(R))
+    return R
+
+
+def verificar(c):
+    """Protocolo, documentos y código con la huella sellada, y los pesos idénticos."""
+    k = COH[c]; assert sha(k['prot']) in open(k['sello'], encoding='utf-8').read(), f'{c}: el protocolo no coincide con su sello'
+    doc = re.findall(r'(?m)^- `(C:[^`]+)`: ([0-9a-f]{64})', open(k['prot'], encoding='utf-8').read())
+    mal = [f for f, h in doc if sha(f) != h]; assert not mal, f'{c}: código o documentos cambiados: {mal}'
+    assert sha(ESC) == SHA_ESC, 'escalado distinto'; H = huellas(c)
+    for (n, s), h in H.items(): assert sha(f'{O}{CARPETA[n]}_s{s}/pesos.pt') == h, f'{c}: pesos distintos {n} {s}'
+    return len(doc), H
+
+
+def hacer(n):
+    sys.path[:0] = ['C:/tscmp/ext_cs', 'C:/tscmp/ext_ctx', 'C:/tscmp/ext_n1', 'C:/tscmp/ext_r43', 'C:/tscmp/src', 'C:/tscmp/codigo/cloud']
+    import comun_cs, brazos as BZ, comparadores as CP, variantes_r43 as V, entrenar_ctx as C, red_cs as N
+    if n in ('A0', 'S', 'Sp'): return BZ.hacer_red({'A0': 'A'}.get(n, n), G.T)
+    if n == 'A1': return V.hacer_red('A1')
+    if n in ('LSTM', 'GRU'): return CP.hacer_comparador(n)
+    if n in ('CTX', 'CTX-R', 'LSTM36-P'): return C.hacer(n, np.load('C:/tscmp/ext_ctx/cuantiles_ctx.npy'))
+    return N.hacer(n, np.load('C:/tscmp/ext_cs/cuantiles_cs.npy'))
+
+
+def cargar_red(n, s, h=None):
+    import torch
+    f = f'{O}{CARPETA[n]}_s{s}/pesos.pt'; assert h is None or sha(f) == h, ('pesos distintos', n, s)
+    r = hacer(n); r.load_state_dict(torch.load(f, map_location='cpu'), strict=True); return r.eval()
+
+
+def predecir(a):
+    """Un proceso por red: probabilidades de las filas y, si la red la tiene, la salida del presente (z0)."""
+    n, s, h, d, hilos = a; f = f'{d}/p_{n}_s{s}.npz'; idf = sha(f'{d}/filas.npz')
+    if os.path.exists(f):
+        with np.load(f) as z:
+            if str(z['filas']) == idf and str(z['pesos']) == h: return n, s, 0.
+    import torch
+    torch.set_num_threads(hilos); r = cargar_red(n, s, h); X, fil = np.load(f'{d}/X.npy', mmap_mode='r'), np.load(f'{d}/filas.npz')['f']
+    e = np.load(ESC); mu, sd = e['mu'], e['sd']; P, Z, t0 = [], [], time.time()
+    with torch.inference_mode():
+        for i in range(0, len(fil), 1024):
+            w = np.asarray(X[fil[i:i + 1024][:, None] + np.arange(-G.T + 1, 1)], np.float32); v = (w - mu)/sd
+            np.nan_to_num(v, copy=False, nan=0., posinf=10., neginf=-10.); np.clip(v, -10., 10., out=v); x = torch.from_numpy(v.astype(np.float32))
+            P.append(torch.sigmoid(r(x)).numpy()); Z += [r.presente(x[:, -1])[1].numpy()] if n in ('CTX', 'CTX-R', 'LSTM36-P', 'CS', 'CS-R', 'CS-B') else []
+    p = np.concatenate(P); assert np.isfinite(p).all() and len(p) == len(fil), (n, s)
+    np.savez(f[:-4] + '.tmp.npz', p=p, z0=np.concatenate(Z) if Z else np.zeros(0), filas=idf, pesos=h); os.replace(f[:-4] + '.tmp.npz', f); return n, s, time.time() - t0
+
+
+# --------------------------------------------------------------------------------------------- datos
+def conectar():
+    import psycopg2
+    assert os.environ.get('PGPASSWORD'), 'falta PGPASSWORD: la da el autor para este proceso'
+    c = psycopg2.connect(host='127.0.0.1', user='root', dbname='btc_cloud', connect_timeout=10); c.set_session(readonly=True, autocommit=True); return c
+
+
+def leer_pg(cols, a, b):
+    """Columnas pedidas de los días [a, b), filtradas en origen."""
+    import psycopg2.extras
+    with conectar() as c, c.cursor() as q:
+        q.execute(f"SELECT {', '.join(cols)} FROM btc_cloud.vivo_fut_rasgos_1s WHERE fuente = 'vivo' AND t_ms >= %s AND t_ms < %s ORDER BY t_ms", (a*G.MS_DIA, b*G.MS_DIA))
+        r = q.fetchall()
+    return {k: np.array([x[i] for x in r], dtype=np.int64 if k == 't_ms' else object) for i, k in enumerate(cols)}
+
+
+def leer_sqlite(ruta, cols, a, b):
+    """Lo mismo desde el respaldo de la otra PC, en solo lectura."""
+    import sqlite3
+    c = sqlite3.connect('file:' + ruta.replace('\\', '/').replace('#', '%23') + '?mode=ro', uri=True)
+    r = c.execute(f"SELECT {', '.join(cols)} FROM vivo_fut_rasgos_1s WHERE fuente = 'vivo' AND t_ms >= ? AND t_ms < ? ORDER BY t_ms", (a*G.MS_DIA, b*G.MS_DIA)).fetchall(); c.close()
+    return {k: np.array([x[i] for x in r], dtype=np.int64 if k == 't_ms' else object) for i, k in enumerate(cols)}
+
+
+num = lambda v: np.array([np.nan if x is None else float(x) for x in v], np.float64)
+bol = lambda v: np.array([bool(x) for x in v], bool)
+COLS = ('t_ms', 'mid') + G.RASGOS + ('d1', 'valido1')
+
+
+def comparar_fuentes(P, R):
+    """Parte de los segundos con etiqueta válida en ambas fuentes que coinciden en mid, nueve rasgos y d1 (≤ 1e-6)."""
+    _, i, j = np.intersect1d(P['t_ms'], R['t_ms'], return_indices=True); v = bol(P['valido1'])[i] & bol(R['valido1'])[j]; ok = np.ones(int(v.sum()), bool)
+    for k in ('mid',) + G.RASGOS[:9] + ('d1',):
+        a, b = num(P[k])[i][v], num(R[k])[j][v]; ok &= (np.abs(a - b) <= 1e-6) | (np.isnan(a) & np.isnan(b))
+    return int(v.sum()), float(ok.mean()) if v.any() else 0.
+
+
+def elegir_fuentes(cobs, desde, hasta, n=N_DIAS):
+    """Cada día entero sale de una sola fuente, por prioridad. cobs = [(nombre, cobertura), …]. Devuelve los n primeros días."""
+    R = {}
+    for k in range(desde, hasta):
+        for nom, c in cobs:
+            if k in c and c[k][0] >= G.MIN_SEGUNDOS and c[k][1]: R[k] = nom; break
+        if len(R) == n: break
+    return R
+
+
+def datos_ensayo(ndias=28):
+    """Días de validación de desarrollo (12/12/2023 a 13/01/2024) con la forma de la tabla en vivo. Nunca la prueba congelada."""
+    import glob
+    L = sorted(f for c in ('seg_fase0', 'seg_impares') for f in glob.glob(f'C:/datos_tslif/{c}/*.npz') if '2023-12-12' <= os.path.basename(f)[:10] <= '2024-01-13')
+    L = sorted(L, key=os.path.basename)[-ndias:]; P = {k: [] for k in ('t', 'mid', 'X', 'd1', 'valido1')}
+    for f in L:
+        with np.load(f) as z:
+            t = z['T'].astype(np.int64); m = np.isfinite(z['mid']) & (G.dia_utc(t) == dia_n(os.path.basename(f)[:10]))     # el grabador solo guarda segundos con libro
+            P['t'].append(t[m]); P['mid'].append(z['mid'][m].astype(np.float64)); P['X'].append(z['X'][m].astype(np.float32)); P['d1'].append(z['d1'][m].astype(np.float64)); P['valido1'].append(z['valido1'][m].astype(bool))
+    D = {k: np.concatenate(v) for k, v in P.items()}; D['pe_grabada'] = G.CV.pe_rapida(D['X'][:, 0], 4, 60).astype(np.float32); return D, [dia_n(os.path.basename(f)[:10]) for f in L]
+
+
+# --------------------------------------------------------------------------------------------- contrastes
+def contrastes(c, P, y, dp, dias, B=10_000):
+    """Aplica la regla sellada de cada protocolo. P[red] = lista de cinco vectores de probabilidades."""
+    nd = len(dias); med = {n: [G.auc(y, p) for p in v] for n, v in P.items()}; ens = {n: np.mean([p.astype(np.float64) for p in v], 0) for n, v in P.items()}
+    R = {'auc_por_semilla': med, 'auc_media': {n: float(np.mean(v)) for n, v in med.items()}, 'auc_ensamble': {n: G.auc(y, v) for n, v in ens.items()}}
+    if c == '04-12':
+        W = G.pesos_dias(nd, 2000, 20261029); r = {n: G.replicas(v, y, dp, nd, W) for n, v in ens.items()}
+        def par(b): i, de = G.intervalo(r['A0'] - r[b], 95.); return {'dif': R['auc_ensamble']['A0'] - R['auc_ensamble'][b], 'ic95': i, 'replicas_descartadas': de}
+        R['principal A - Sp'], R['A - S'] = par('Sp'), par('S'); lo, hi = R['principal A - Sp']['ic95']
+        R['VEREDICTO'] = 'EQUIVALENTES' if -.001 < lo and hi < .001 else 'FAVORECE A LA RED CON ATENCIÓN' if lo > .001 else 'FAVORECE A LA RED DE CONTROL' if hi < -.001 else 'NO CONCLUYENTE'
+        return R
+    conf, sem, L = CONTRASTES[c]; W = G.pesos_circular(nd, B, sem); r = {n: [G.replicas(p, y, dp, nd, W) for p in v] for n, v in P.items()}; R['contrastes'], cumple = {}, []
+    def par(a, b):
+        d = [i - j for i, j in zip(med[a], med[b])]; i, de = G.intervalo(np.mean([x - z for x, z in zip(r[a], r[b])], 0), conf)
+        return {'media': float(np.mean(d)), 'por_semilla': d, 'favorables': int(sum(x > 0 for x in d)), 'desfavorables': int(sum(x < 0 for x in d)), 'confianza': round(conf, 4), 'ic': i, 'replicas_descartadas': de}
+    for a, b, mm, sm, li in L:
+        q = par(a, b); q['cumple'] = bool((mm is None or q['media'] >= mm) and (sm is None or q['favorables'] >= sm) and q['ic'][0] > li); cumple.append(q['cumple']); R['contrastes'][f'{a} - {b}'] = q
+    R['VEREDICTO'] = 'CONFIRMADA' if all(cumple) else 'NO CONFIRMADA'
+    if c == 'A1':
+        q = R['contrastes']['A1 - A0']
+        if q['media'] < 0 and q['ic'][1] < 0 and q['desfavorables'] >= 4: R['VEREDICTO'] = 'PERJUICIO CONSISTENTE'
+    if c == 'CTX':
+        q = R['contrastes']['CTX - CTX-R']; R['elegir_por_contenido_mejora'] = bool(q['media'] >= .0005 and q['favorables'] >= 4 and q['ic'][0] > 0)
+    if c == 'CS':
+        q = R['contrastes']['CS - CS-R']; R['elegir_por_contenido_mejora'] = bool(q['ic'][0] > 0 and q['favorables'] >= 4); R['mejora_de_al_menos_0,0005'] = bool(q['ic'][0] >= .0005 and q['favorables'] >= 4)
+        R['perdida CTX - CS'] = float(np.mean([i - j for i, j in zip(med['CTX'], med['CS'])]))
+    pr = COH[c]['redes'][0]; R['descriptivos'] = {f'{pr} - {n}': par(pr, n) for n in COH[c]['redes'][1:] if f'{pr} - {n}' not in R['contrastes']}
+    e = 1e-7; R['bce'] = {n: float(np.mean([-(y*np.log(np.clip(p, e, 1 - e)) + (1 - y)*np.log(np.clip(1 - p.astype(np.float64), e, 1))).mean() for p in v])) for n, v in P.items()}
+    return R
+
+
+def grupos(c, P, y, dk, dias, t, mid):
+    """Bloques de siete días y, en el protocolo del 04/12, terciles de volatilidad. Solo descriptivo."""
+    ens = {n: np.mean([p.astype(np.float64) for p in v], 0) for n, v in P.items()}; ini = dia_n(COH[c]['desde']) if min(dias) >= dia_n(COH[c]['desde']) else min(dias)
+    def res(ds):
+        m = np.isin(dk, ds); u = int(y[m].sum()); b = int(m.sum() - u)
+        return {'dias': [dia_s(k) for k in ds], 'filas': int(m.sum()), 'subidas': u, 'bajadas': b, 'auc': {n: G.auc(y[m], v[m]) for n, v in ens.items()} if u and b else 'una sola clase'}
+    R = {'bloques_7_dias': {dia_s(ini + 7*j): res([k for k in dias if (k - ini)//7 == j]) for j in sorted({(k - ini)//7 for k in dias})}}
+    if c == '04-12':
+        vol = {k: G.volatilidad_dia(t, mid, k) for k in dias}; o = sorted(dias, key=lambda k: (vol[k], k))
+        R['terciles_volatilidad'] = {nm: res(sorted(g)) | {'volatilidad': [vol[g[0]], vol[g[-1]]]} for nm, g in zip(('baja', 'media', 'alta'), [[int(k) for k in x] for x in np.array_split(o, 3)])}
+    return R
+
+
+# --------------------------------------------------------------------------------------------- recorrido
+def puntuar(c, D, dias, d, H, procesos, hilos, por_dia=None, B=10_000, extra=None):
+    """Filas → predicciones → contrastes. D: t, mid, X (diez rasgos sin escalar), d1 y valido1."""
+    os.makedirs(d, exist_ok=True); f, y, inf = G.elegibles(D['t'], D['X'], D['d1'], D['valido1'], dias)
+    if por_dia:
+        g = np.random.default_rng(1); k = G.dia_utc(D['t'][f]); f = np.sort(np.concatenate([g.choice(f[k == j], min(por_dia, int((k == j).sum())), replace=False) for j in np.unique(k)]))
+    con = [k for k in dias if inf[k]['filas']]; R = {'cohorte': c, 'dias': [dia_s(k) for k in dias], 'cobertura_por_dia': {dia_s(k): v for k, v in inf.items()}, 'dias_con_filas': len(con), 'filas': int(len(f))} | (extra or {})
+    if por_dia is None and len(con) < N_DIAS: return R | {'VEREDICTO': f'SIN DECISIÓN: solo {len(con)} días con filas elegibles'}
+    if not os.path.exists(f'{d}/filas.npz'): np.save(f'{d}/X.npy', D['X']); np.savez(f'{d}/filas.npz', f=f, t=D['t'][f], y=y[f])
+    with np.load(f'{d}/filas.npz') as z: assert np.array_equal(z['f'], f) and np.array_equal(z['t'], D['t'][f]) and np.array_equal(z['y'], y[f]), 'las filas guardadas no son estas'
+    R['sha256_filas'], R['sha256_rasgos'] = sha(f'{d}/filas.npz'), sha(f'{d}/X.npy'); log(c, len(f), 'filas,', len(con), 'días,', len(H), 'redes'); t0 = time.time()
+    with ProcessPoolExecutor(procesos) as ex:
+        for n, s, tt in ex.map(predecir, [(n, s, h, d, hilos) for (n, s), h in H.items()]): log('  ', n, s, round(tt), 's')
+    R['minutos_prediccion'] = round((time.time() - t0)/60, 1); P, Z = {}, {}
+    for n in COH[c]['redes']:
+        for s in S5:
+            with np.load(f'{d}/p_{n}_s{s}.npz') as z: P.setdefault(n, []).append(z['p']); Z.setdefault(n, []).append(z['z0'])
+    yy, dk = y[f], G.dia_utc(D['t'][f]); dp = np.searchsorted(con, dk); R |= contrastes(c, P, yy, dp, con, B) | grupos(c, P, yy, dk, con, D['t'], D['mid'])
+    R['auc_salida_del_presente'] = {n: [G.auc(yy, v) for v in z] for n, z in Z.items() if len(z[0])}
+    R['sha256_predicciones'] = {f'{n}_s{s}': sha(f'{d}/p_{n}_s{s}.npz') for (n, s) in H}; return R
+
+
+def codigo(): return {f: sha(f'{AQUI}/{f}') for f in ('reglas.py', 'puntuar.py')} | {'caos_vivo.py': sha('C:/tscmp/codigo/web_monitor/caos_vivo.py')}
+
+
+def abrir(c):
+    k = COH[c]; ahora = dt.datetime.now(dt.timezone.utc); hoy = (ahora.date() - dt.date(1970, 1, 1)).days; d = f'{O}cohorte_{c}'; sal = f'{d}/RESULTADO.json'
+    assert not os.path.exists(sal), 'esta cohorte ya se abrió: la apertura es única'
+    assert hoy >= dia_n(k['abre']), f"{c}: no se puede abrir antes del {k['abre']} 00:00 UTC"
+    sel = f'{AQUI}/SHA256SUMS.txt'; assert os.path.exists(sel) and all(h in open(sel).read() for h in codigo().values()), 'el puntuador no está sellado o cambió'
+    dec = json.load(open(f'{AQUI}/DECISIONES.json', encoding='utf-8')); assert dec.get('pe60') in ('mid', 'grabada') and dec.get('autor') == 'si', 'falta la decisión del autor sobre pe60'
+    falta = [p for p in k['previas'] if not (os.path.exists(f'{O}cohorte_{p}/RESULTADO.json') or os.path.exists(f'{O}cohorte_{p}/SIN_APERTURA.json'))]; assert not falta, f'antes van {falta}'
+    verificar(c); a, z = dia_n(k['desde']), min(hoy, dia_n(k['limite'])); v = leer_pg(('t_ms', 'valido1'), a, z); cobs = [('postgresql', G.cobertura(v['t_ms'], bol(v['valido1'])))]
+    resp = dec.get('respaldo') if c in dec.get('respaldo_en', []) else None; pg = G.dias_validos(cobs[0][1], a, N_DIAS, z); os.makedirs(d, exist_ok=True)
+    if len(pg) == N_DIAS: F = dict.fromkeys(pg, 'postgresql')
+    elif hoy < dia_n(k['limite']): return log(c, f'todavía no: {len(pg)} de {N_DIAS} días válidos')
+    elif resp:
+        w = leer_sqlite(resp, ('t_ms', 'valido1'), a, z); cobs.append(('respaldo', G.cobertura(w['t_ms'], bol(w['valido1'])))); F = elegir_fuentes(cobs, a, z)
+    else: F = dict.fromkeys(pg, 'postgresql')
+    ex = {'abierto_utc': ahora.isoformat(), 'fuente_por_dia': {dia_s(q): n for q, n in F.items()}, 'pe60': dec['pe60'], 'codigo': codigo(), 'segundos_por_dia': {n: {dia_s(q): x[0] for q, x in g.items()} for n, g in cobs}}
+    if len(F) < N_DIAS: guardar(f'{d}/SIN_APERTURA.json', ex | {'VEREDICTO': f'SIN DECISIÓN: {len(F)} de {N_DIAS} días válidos'}); return log(c, 'sin 40 días: no se abre')
+    P = leer_pg(COLS, a, max(F) + 1); T = [(P, 'postgresql')]
+    if 'respaldo' in F.values():
+        Q = leer_sqlite(resp, COLS, a, max(F) + 1); com = [q for q in cobs[0][1] if G.dias_validos(cobs[0][1], q, 1, q + 1) and G.dias_validos(cobs[1][1], q, 1, q + 1)]
+        rec = lambda M: {n: x[np.isin(G.dia_utc(M['t_ms']), com)] for n, x in M.items()}; n, igual = comparar_fuentes(rec(P), rec(Q)); ex['comparacion_fuentes'] = {'dias': len(com), 'segundos': n, 'iguales': igual}
+        if n == 0 or igual < .999: guardar(f'{d}/SIN_APERTURA.json', ex | {'VEREDICTO': 'SIN DECISIÓN: el respaldo no coincide con la fuente principal'}); return log(c, 'respaldo excluido: no se abre')
+        T.append((Q, 'respaldo'))
+    M = {n: np.concatenate([x[n][np.isin(G.dia_utc(x['t_ms']), [q for q, g in F.items() if g == nom])] for x, nom in T]) for n in COLS}; o = np.argsort(M['t_ms'], kind='stable'); M = {n: v[o] for n, v in M.items()}
+    D = {'t': M['t_ms'], 'mid': num(M['mid']), 'X': np.stack([num(M[n]) for n in G.RASGOS], 1).astype(np.float32), 'd1': num(M['d1']), 'valido1': bol(M['valido1'])}
+    if dec['pe60'] == 'mid': D['X'][:, G.I_PE] = G.rehacer_pe60(D['t'], D['mid'])
+    R = puntuar(c, D, sorted(F), d, huellas(c), 3, 4, extra=ex); guardar(sal, R); log(c, R['VEREDICTO'])
+
+
+def ensayo(c, por_dia=400):
+    d = f'{O}ensayo_cohortes/{c}'; nd, H = verificar(c); D, dias = datos_ensayo(); dif = float(np.nanmax(np.abs(D['pe_grabada'] - G.rehacer_pe60(D['t'], D['mid']))))
+    D['X'] = np.hstack([D['X'], G.rehacer_pe60(D['t'], D['mid'])[:, None]]); R = puntuar(c, D, dias, d, H, 2, 2, por_dia=por_dia, extra={'ENSAYO': 'días de desarrollo; no es un resultado', 'dif_max_pe60_grabada_y_mid': dif})
+    guardar(f'{d}/ENSAYO.json', R); log(c, 'ensayo terminado', R['minutos_prediccion'], 'min')
+
+
+if __name__ == '__main__':
+    m, c = sys.argv[1], sys.argv[2] if len(sys.argv) > 2 else None
+    if m == 'verificar':
+        for c in COH:
+            n, H = verificar(c); [cargar_red(a, s, h) for (a, s), h in H.items()]; log(c, 'correcto:', len(H), 'redes,', n, 'archivos de código y documentos')
+    elif m == 'cobertura':
+        a, z = dia_n(COH[c]['desde']), (dt.datetime.now(dt.timezone.utc).date() - dt.date(1970, 1, 1)).days; v = leer_pg(('t_ms', 'valido1'), a, z); q = G.cobertura(v['t_ms'], bol(v['valido1']))
+        for k in range(a, z): log(dia_s(k), q.get(k, (0, False))[0], 'VÁLIDO' if G.dias_validos(q, k, 1, k + 1) else 'no válido')
+        log('días válidos:', len(G.dias_validos(q, a, 999, z)))
+    elif m == 'ensayo': ensayo(c, int(sys.argv[3]) if len(sys.argv) > 3 else 400)
+    elif m == 'abrir': abrir(c)

@@ -1,0 +1,12 @@
+{
+ "autor": "si",
+ "fecha": "2026-12-24T03:59:00Z",
+ "documento": "C:/tscmp/ext_cohorte_rg/ACLARACION_23-12.md",
+ "pe60": "mid",
+ "respaldos": [
+  ["vivo_respaldo", "C:/tscmp/respaldos_cohorte/vivo_respaldo.sqlite"],
+  ["grabador_100ms", "C:/tscmp/respaldos_cohorte/btc_100ms_????-??-??.sqlite"]
+ ],
+ "respaldo_en": ["CTX", "CS"],
+ "a1_sin_resolver_no_bloquea": true
+}

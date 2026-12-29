@@ -1,0 +1,41 @@
+--- TSLIF_ORIGINAL_SIN_CAMBIOS.py	2026-11-27 13:43:57.925897900 -0500
++++ TSLIF.py	2026-11-27 13:43:58.092344300 -0500
+@@ -1,7 +1,7 @@
+ # from abc import abstractmethod
+ # from typing import Callable
+ # import torch
+-# from SeqSNN.network.snn import TSLIF_base
++# import TSLIF_base
+ # from torch import nn
+ # from snntorch import surrogate
+ #
+@@ -540,7 +540,7 @@
+ from abc import abstractmethod
+ from typing import Callable
+ import torch
+-from SeqSNN.network.snn import TSLIF_base
++import TSLIF_base
+ from torch import nn
+ from snntorch import surrogate
+ #
+@@ -703,6 +703,9 @@
+ 
+ 
+ 
++ALPHA_DIM = 128   # DESVIACION DOCUMENTADA: la longitud de ventana L; la fija el arnes antes de construir los nodos
++
++
+ class BaseNode(TSLIF_base.MemoryModule):
+     def __init__(self,
+                  v_threshold: float = 1.,
+@@ -735,8 +738,8 @@
+         self.store_v_seq = store_v_seq
+ 
+ 
+-        self.alpha_s = torch.nn.Parameter(torch.randn([1, 128], dtype=torch.float))
+-        self.alpha_l = torch.nn.Parameter(torch.randn([1, 128], dtype=torch.float))
++        self.alpha_s = torch.nn.Parameter(torch.randn([1, ALPHA_DIM], dtype=torch.float))
++        self.alpha_l = torch.nn.Parameter(torch.randn([1, ALPHA_DIM], dtype=torch.float))
+ 
+     @property
+     def store_v_seq(self):

@@ -1,0 +1,65 @@
+02:15:58 6000 filas en 20 días
+02:18:29 calculadas RG, S, Sp, RG-Sp, RG-S
+02:18:58 calculadas RG-R
+02:19:34 calculadas RG-B
+02:20:27 calculadas GRU2eg
+02:20:53 calculadas LSTM2eg
+02:21:17 calculadas GBM4
+02:21:39 calculadas GBM6
+02:22:09 calculadas ET
+02:22:28 calculadas LOG
+02:22:38 calculadas obi
+obi      AUC 0.49302  0.49302
+ET       AUC 0.49054  0.49054
+S        AUC 0.48980  0.48956 0.48893 0.49043 0.48955 0.49054
+GBM4     AUC 0.48894  0.48894
+RG-S     AUC 0.48879  0.48932 0.48804 0.48865 0.48900 0.48892
+LOG      AUC 0.48858  0.48858
+RG-R     AUC 0.48857  0.48935 0.48891 0.48779 0.48811 0.48869
+RG-Sp    AUC 0.48853  0.48942 0.48767 0.48833 0.48975 0.48749
+RG-B     AUC 0.48848  0.48961 0.48778 0.48828 0.48867 0.48808
+GBM6     AUC 0.48834  0.48834
+RG       AUC 0.48806  0.48861 0.48793 0.48811 0.48788 0.48775
+LSTM2eg  AUC 0.48778  0.48779 0.48775 0.48796 0.48804 0.48735
+GRU2eg   AUC 0.48769  0.48777 0.48779 0.48778 0.48765 0.48746
+RG - S       -0.00174 IC 97.5 % [-0.00520; +0.00140] NO SE CUMPLE 
+RG - Sp      SIN DECISIÓN falta Sp
+RG - RG-Sp   -0.00047 IC 97.5 % [-0.00104; +0.00012] a favor 2/5 NO SE CUMPLE 
+RG - RG-S    -0.00073 IC 97.5 % [-0.00145; -0.00005] a favor 0/5 NO SE CUMPLE 
+RG - RG-R    -0.00051 IC 95.0 % [-0.00105; +0.00008]  
+RG - RG-B    -0.00043 IC 95.0 % [-0.00083; +0.00000]  
+RG - GRU2eg  +0.00037 IC 95.0 % [-0.00060; +0.00142]  
+RG - LSTM2eg +0.00028 IC 95.0 % [-0.00084; +0.00136]  
+RG - GBM4    -0.00088 IC 95.0 % [-0.00300; +0.00123]  
+RG - GBM6    -0.00029 IC 95.0 % [-0.00220; +0.00160]  
+RG - ET      -0.00248 IC 95.0 % [-0.00513; -0.00012]  
+RG - LOG     -0.00052 IC 95.0 % [-0.00430; +0.00312]  
+RG - obi     -0.00497 IC 95.0 % [-0.01187; +0.00192]  
+Principal frente a la base de la tesis: no se cumple.
+Principal frente a el control de la tesis: sin decisión.
+No se puede afirmar que la atención aporte en RG: no se cumplen los dos secundarios.
+2023-11-14  86399 segundos con ok = 1: válido
+2023-11-15  86399 segundos con ok = 1: válido
+2023-11-16  86399 segundos con ok = 1: válido
+2023-11-17  perdido: ausente
+2023-11-18  86399 segundos con ok = 1: válido
+2023-11-19  86399 segundos con ok = 1: válido
+2023-11-20  86399 segundos con ok = 1: válido
+2023-11-23  69999 segundos con ok = 1: no válido
+2023-11-24  86399 segundos con ok = 1: válido
+2023-11-25  86399 segundos con ok = 1: válido
+2023-11-26  86399 segundos con ok = 1: válido
+2023-11-27  86399 segundos con ok = 1: válido
+2023-11-28  86399 segundos con ok = 1: válido
+2023-11-29  86399 segundos con ok = 1: válido
+2023-11-30  86399 segundos con ok = 1: válido
+2023-12-01  86399 segundos con ok = 1: válido
+2023-12-02  86399 segundos con ok = 1: válido
+2023-12-03  86399 segundos con ok = 1: válido
+2023-12-07  86399 segundos con ok = 1: válido
+2023-12-08  86399 segundos con ok = 1: válido
+2023-12-09  86399 segundos con ok = 1: válido
+2023-12-10  86399 segundos con ok = 1: válido
+aviso: Sp no se midió (5 corridas con fallo)
+aviso: A no se midió (5 corridas con fallo)
+ensayo terminado 9.7 min 1050 MB

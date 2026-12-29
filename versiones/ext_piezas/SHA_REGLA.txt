@@ -1,0 +1,3 @@
+3ee076c11c7aeea148e8d0f15cbb3c067f11daebbad327cf04e730f94a5136c2 *00_regla.md
+Fri Dec 25 08:45:31 HPS 2026
+28c498ccdebeb60aa89a1d1a765ad9f01f8c167d309f9a7cd9ab00e3093f655a *piezas.py

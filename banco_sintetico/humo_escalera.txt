@@ -1,0 +1,171 @@
+{
+ "posicional_p1.0": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 1.0,
+  "auc_ruidosa_oraculo": 1.0,
+  "proporcion_subidas_ruidosa": 0.49966999888420105
+ },
+ "posicional_p0.8": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.800154983997345,
+  "auc_ruidosa_oraculo": 0.8001556025164064,
+  "proporcion_subidas_ruidosa": 0.5004850029945374
+ },
+ "posicional_p0.65": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.6496300101280212,
+  "auc_ruidosa_oraculo": 0.6496310788046953,
+  "proporcion_subidas_ruidosa": 0.5008999705314636
+ },
+ "posicional_p0.5": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.4998300075531006,
+  "auc_ruidosa_oraculo": 0.4998308766033505,
+  "proporcion_subidas_ruidosa": 0.5013300180435181
+ },
+ "repetitivo_p1.0": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 1.0,
+  "auc_ruidosa_oraculo": 1.0,
+  "proporcion_subidas_ruidosa": 0.5004649758338928
+ },
+ "repetitivo_p0.8": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.800154983997345,
+  "auc_ruidosa_oraculo": 0.8001549227665451,
+  "proporcion_subidas_ruidosa": 0.5006800293922424
+ },
+ "repetitivo_p0.65": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.6496300101280212,
+  "auc_ruidosa_oraculo": 0.6496313318572063,
+  "proporcion_subidas_ruidosa": 0.49909499287605286
+ },
+ "repetitivo_p0.5": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.4998300075531006,
+  "auc_ruidosa_oraculo": 0.4998301441336768,
+  "proporcion_subidas_ruidosa": 0.4998449981212616
+ },
+ "lejano_p1.0": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 1.0,
+  "auc_ruidosa_oraculo": 1.0,
+  "proporcion_subidas_ruidosa": 0.4993099868297577
+ },
+ "lejano_p0.8": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.800154983997345,
+  "auc_ruidosa_oraculo": 0.8001548149448777,
+  "proporcion_subidas_ruidosa": 0.4998449981212616
+ },
+ "lejano_p0.65": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.6496300101280212,
+  "auc_ruidosa_oraculo": 0.6496292135665307,
+  "proporcion_subidas_ruidosa": 0.49897000193595886
+ },
+ "lejano_p0.5": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.4998300075531006,
+  "auc_ruidosa_oraculo": 0.49983066224393835,
+  "proporcion_subidas_ruidosa": 0.5004799962043762
+ },
+ "mayoria5_p1.0": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 1.0,
+  "auc_ruidosa_oraculo": 1.0,
+  "proporcion_subidas_ruidosa": 0.4990899860858917
+ },
+ "mayoria5_p0.8": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.800154983997345,
+  "auc_ruidosa_oraculo": 0.8001553109449254,
+  "proporcion_subidas_ruidosa": 0.500154972076416
+ },
+ "mayoria5_p0.65": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.6496300101280212,
+  "auc_ruidosa_oraculo": 0.6496293411784632,
+  "proporcion_subidas_ruidosa": 0.4995799958705902
+ },
+ "mayoria5_p0.5": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.4998300075531006,
+  "auc_ruidosa_oraculo": 0.4998298179931927,
+  "proporcion_subidas_ruidosa": 0.4999000132083893
+ },
+ "paridad2_p1.0": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 1.0,
+  "auc_ruidosa_oraculo": 1.0,
+  "proporcion_subidas_ruidosa": 0.4994199872016907
+ },
+ "paridad2_p0.8": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.800154983997345,
+  "auc_ruidosa_oraculo": 0.8001556325729812,
+  "proporcion_subidas_ruidosa": 0.49864500761032104
+ },
+ "paridad2_p0.65": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.6496300101280212,
+  "auc_ruidosa_oraculo": 0.6496294812737833,
+  "proporcion_subidas_ruidosa": 0.4993000030517578
+ },
+ "paridad2_p0.5": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.4998300075531006,
+  "auc_ruidosa_oraculo": 0.49982916444575537,
+  "proporcion_subidas_ruidosa": 0.49928000569343567
+ },
+ "tramo11_p1.0": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 1.0,
+  "auc_ruidosa_oraculo": 1.0,
+  "proporcion_subidas_ruidosa": 0.5015249848365784
+ },
+ "tramo11_p0.8": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.800154983997345,
+  "auc_ruidosa_oraculo": 0.8001533754743587,
+  "proporcion_subidas_ruidosa": 0.500760018825531
+ },
+ "tramo11_p0.65": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.6496300101280212,
+  "auc_ruidosa_oraculo": 0.6496308840133425,
+  "proporcion_subidas_ruidosa": 0.49972501397132874
+ },
+ "tramo11_p0.5": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.4998300075531006,
+  "auc_ruidosa_oraculo": 0.49982876463765247,
+  "proporcion_subidas_ruidosa": 0.5004050135612488
+ },
+ "continuo2_p1.0": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 1.0,
+  "auc_ruidosa_oraculo": 1.0,
+  "proporcion_subidas_ruidosa": 0.4997200071811676
+ },
+ "continuo2_p0.8": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.800154983997345,
+  "auc_ruidosa_oraculo": 0.8001549471395558,
+  "proporcion_subidas_ruidosa": 0.4996649920940399
+ },
+ "continuo2_p0.65": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.6496300101280212,
+  "auc_ruidosa_oraculo": 0.6496299785576318,
+  "proporcion_subidas_ruidosa": 0.4999600052833557
+ },
+ "continuo2_p0.5": {
+  "acierto_regla_oraculo": 1.0,
+  "acierto_ruidosa_oraculo": 0.4998300075531006,
+  "auc_ruidosa_oraculo": 0.4998296974013591,
+  "proporcion_subidas_ruidosa": 0.49946001172065735
+ }
+}
+HUMO APROBADO

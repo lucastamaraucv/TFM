@@ -1,0 +1,9 @@
+{
+ "corte": "c2",
+ "modelo": "LOG",
+ "manifiesto": "e6ead642964d1befb707f5ece33a247f2147e3639cf88f9aa1bf80eebe2162f7",
+ "filas_entrenamiento": 1000000,
+ "variables": 113,
+ "sha_predicciones": "f45a26bdb03b5f1c82673767b11a28c11f04ac26637345ca71b012e4736cc4ac",
+ "min": 0.2
+}

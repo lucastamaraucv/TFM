@@ -1,0 +1,53 @@
+{
+ "auc_media_por_brazo": {
+  "CTX": 0.8823818365732828,
+  "CTX-R": 0.7776930530865988,
+  "CTX-F": 0.8846179048220316,
+  "CTX-M": 0.8850642840067545,
+  "CTX-C": 0.8828543225924174,
+  "LSTM": 0.778068741162618,
+  "GRU": 0.7783871293067932,
+  "A1": 0.8539520502090454,
+  "S": 0.7604150176048279,
+  "Sp": 0.7614502708117167
+ },
+ "criterios": {
+  "88101": {
+   "auc>=0,850": true,
+   "P>=0,870": true,
+   "H>=0,850": true,
+   "N en 0,48-0,52": true,
+   "localiza por aporte>=70%": true,
+   "corr perilla>=0,50": true,
+   "lambda H-P>=0,20": true,
+   "signo>=90%": true,
+   "desv N<=0,10": true
+  },
+  "88102": {
+   "auc>=0,850": true,
+   "P>=0,870": true,
+   "H>=0,850": true,
+   "N en 0,48-0,52": true,
+   "localiza por aporte>=70%": true,
+   "corr perilla>=0,50": true,
+   "lambda H-P>=0,20": true,
+   "signo>=90%": true,
+   "desv N<=0,10": true
+  },
+  "88103": {
+   "auc>=0,850": true,
+   "P>=0,870": true,
+   "H>=0,850": true,
+   "N en 0,48-0,52": true,
+   "localiza por aporte>=70%": true,
+   "corr perilla>=0,50": true,
+   "lambda H-P>=0,20": true,
+   "signo>=90%": true,
+   "desv N<=0,10": true
+  }
+ },
+ "semillas_que_cumplen_todo": 3,
+ "CTX-CTX-R (>=0,05)": 0.10468878348668416,
+ "CTX-CTX-F (>=0,002, no decide el avance)": -0.0022360682487487793,
+ "AVANZA_A_BTC": true
+}

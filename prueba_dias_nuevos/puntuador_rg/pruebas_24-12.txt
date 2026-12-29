@@ -1,0 +1,86 @@
+  1  22 días posibles, del 25/12 al 15/01
+  2  se abre justo desde el 16/01 00:00 UTC
+  3  equivale a las 19:00 del 15/01 en Perú
+  4  77 760 segundos bastan y 77 759 no
+  5  día completo: de la fila 31 a la penúltima, sin cruzar el día
+  6  un segundo sin «unico» quita sus 32 ventanas y la fila anterior, que se queda sin segundo siguiente
+  7  un segundo sin «ok» quita sus 32 ventanas
+  8  un segundo sin «finito» quita sus 32 ventanas
+  9  cambio nulo: solo sale esa fila
+ 10  etiqueta vacía: solo sale esa fila
+ 11  etiqueta no válida: sale
+ 12  filas iguales a la versión directa (29549) y los conteos cuadran
+ 13  AUC con empates igual al de scikit-learn
+ 14  10 000 réplicas de 20 días
+ 15  40 réplicas iguales a repetir las filas a mano y con los mismos sorteos para las dos redes (1e-16)
+ 16  percentiles 1,25 y 98,75 de la diferencia pareada
+ 17  réplicas de una sola clase: se descartan y se cuentan (3527)
+ 18  sin réplicas útiles no hay intervalo
+ 19  los cuatro contrastes del protocolo
+ 20  igualar el margen cumple; límite inferior igual a cero, no
+ 21  los secundarios exigen 4 de 5 semillas
+ 22  decisiones con medidas inventadas; una diferencia de cero no cuenta a favor
+ 23  ganar solo a uno no permite decir que gana a los dos
+ 24  si falta una red, su contraste queda sin decisión y los demás siguen
+ 25  si falta RG no hay ninguna decisión
+ 26  frases del protocolo si se cumple todo
+ 27  no hay ninguna red de las otras pruebas ni CS10
+ 28  salta el día corto y el que no tiene filas; llega justo a 20 con el último día
+ 29  con un archivo perdido más quedan 19 días
+ 30  si todos valen usa los 20 primeros y no lee los otros dos
+ 31  con 19 días: cobertura, sin decisión y ningún AUC
+ 32  las huellas no se pueden escribir desde el 25/12 00:00 UTC [se niega: la prueba ya empezó y las huellas tenían que estar antes]
+ 33  con redes sin terminar no se escriben huellas [se niega: faltan ['A 20261022', 'A 20262022', 'A 20263022', 'A 20264022', 'A 202]
+   día escrito con el código del grabador en 20 s
+ 34  archivo cerrado y con huella: correcto; el que no está, ausente
+ 35  21 canales idénticos a los del entrenamiento en los 83534 segundos que se usan
+ 36  14 canales de 100 ms idénticos en 835340 tramos
+ 37  las 29016 filas y sus etiquetas están en el entrenamiento original
+   conteos {'segundos': 86400, 'sin_32_segundos_completos': 92, 'sin_segundo_siguiente': 1, 'sin_etiqueta_valida': 28, 'sin_cambio_de_precio': 57263, 'filas': 29016}
+ 38  pe60 sale igual que al entrenar
+ 39  el archivo llevaba un pe60 falso y no se usó
+ 40  formas de entrada: 32 × 21, 32 × 14 y 32 × 161
+ 41  los 32 tramos de RG son los últimos de los 320 que reciben S y Sp
+ 42  segundo sin tramos: salen 6 filas
+ 43  segundo con ok = 0: salen 6 filas
+ 44  segundo sin rasgos: salen 6 filas
+ 45  etiqueta vacía: salen 1 filas
+ 46  etiqueta no válida: salen 1 filas
+ 47  rasgo vacío: salen 6 filas
+ 48  un tramo de 100 ms con un vacío: salen 6 filas
+ 49  archivo cambiado: huella distinta
+ 50  archivo sin cerrar: no vale
+ 51  las 7672 filas de validación de ese día son elegibles
+ 52  RG 101: mismas puntuaciones que las guardadas (diferencia máxima 4.8e-07)
+ 53  RG 102: mismas puntuaciones que las guardadas (diferencia máxima 7.2e-07)
+ 54  RG 103: mismas puntuaciones que las guardadas (diferencia máxima 4.8e-07)
+ 55  RG-R 101: mismas puntuaciones que las guardadas (diferencia máxima 4.8e-07)
+ 56  RG-R 102: mismas puntuaciones que las guardadas (diferencia máxima 2.4e-07)
+ 57  RG-R 103: mismas puntuaciones que las guardadas (diferencia máxima 2.4e-07)
+ 58  GRU2eg 101: mismas puntuaciones que las guardadas (diferencia máxima 0.0e+00)
+ 59  GRU2eg 102: mismas puntuaciones que las guardadas (diferencia máxima 0.0e+00)
+ 60  GRU2eg 103: mismas puntuaciones que las guardadas (diferencia máxima 0.0e+00)
+ 61  S 20261022: mismas probabilidades que las guardadas (diferencia máxima 8.3e-08)
+ 62  S 20262022: mismas probabilidades que las guardadas (diferencia máxima 8.3e-08)
+ 63  S 20263022: mismas probabilidades que las guardadas (diferencia máxima 8.4e-08)
+ 64  S 20264022: mismas probabilidades que las guardadas (diferencia máxima 8.0e-08)
+ 65  S 20265022: mismas probabilidades que las guardadas (diferencia máxima 8.0e-08)
+ 66  las 113 variables de los modelos sin red son idénticas
+ 67  la regla es el desequilibrio del libro
+ 68  antes de la fecha se niega [SE NIEGA: no se puede abrir antes del 2027-01-16 00:00 UTC]
+ 69  sin resolver la prueba del 04/12 se niega [SE NIEGA: la prueba del 04/12 no está resuelta. Falta uno de estos archivos: C:/]
+ 70  un archivo del 04/12 sin veredicto no vale [SE NIEGA: C:/tscmp/puntuador_rg/pruebas_9x97jx2g/RESULTADO_04.json no contiene u]
+ 71  un archivo ausente y no declarado detiene la apertura [SE NIEGA: archivos que no se pueden usar: {'2026-12-29': 'ausente'}; declarados ]
+ 72  declarar perdido el día equivocado tampoco vale [SE NIEGA: archivos que no se pueden usar: {'2026-12-29': 'ausente'}; declarados ]
+ 73  ninguna negativa gasta la apertura
+ 74  una red decisiva rota hay que declararla [SE NIEGA: corridas decisivas que fallan: ['Sp 20265022']; declaradas irrecuperab]
+ 75  caída a medio camino [corte de luz]
+ 76  tras la caída queda anotada la apertura y no hay resultado
+ 77  el reintento no puede declarar otros días [SE NIEGA: archivos que no se pueden usar: {'2026-12-29': 'ausente'}; declarados ]
+ 78  el reintento no acepta un archivo cambiado [SE NIEGA: archivos que no se pueden usar: {'2026-12-29': 'ausente', '2027-01-03']
+ 79  el reintento no acepta otras huellas del programa [SE NIEGA: los archivos, las declaraciones o las huellas no son los del primer in]
+ 80  el reintento con los mismos archivos termina
+ 81  segunda apertura: se niega [SE NIEGA: ya hay un resultado: la apertura es única]
+ 82  el resultado no se puede sobrescribir [SE NIEGA: ya existe C:/tscmp/puntuador_rg/pruebas_9x97jx2g/resultado/RESULTADO.j]
+
+82 PRUEBAS CORRECTAS en 280 s

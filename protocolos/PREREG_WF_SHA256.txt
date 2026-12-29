@@ -1,0 +1,20 @@
+8d2818366e47e2fdec11ca6d0f8122b4a03ed15315e2df7969af45c0bff159c5 *PREREG_WF_WALKFORWARD_LIGERO.md
+200a501fbae10c3163a39ae1401d76688eba0ae1c5b68f833010feece77cf40f *C:/tscmp/src/wf_entrenar.py
+2863a5063424bc1865867449c0e243d0c625ea40f76541c0b9c22b6e1b8f1dd7 *C:/tscmp/src/wf_info_pliegues.py
+8470852da2e83eeb05744dfc2c1029443269931cb12800643070908f795bcdf7 *wf_info_pliegues.json
+2026-11-30T13:13:58Z
+
+# Evaluador registrado antes de puntuar cualquier prueba de F1/F2
+a43c18c9de872f62f263b429a94da86890f47c40239129e87e82b952b7a3e2df *C:/tscmp/src/wf_evaluar.py
+2026-11-30T16:02:31Z
+
+# Analisis con todos los dias: protocolo y codigo registrados ANTES de entrenar
+2e7cc119e66bf9becae416b8f471fde04e3a79805bb5cde19bdd3f249509786b *PREREG_TODOS_LOS_DIAS.md
+958823b56760a15515699b92210799198e85936d82fa5eccf6724a7efb3580c4 *C:/tscmp/src/todos_los_dias.py
+e82422d51ee2769ab75690313bb0163121a6071e1b9d250922030684d47ddcf1 *todos/manifiesto.json
+2026-11-30T16:33:36Z
+
+# Enmienda 1 del analisis con todos los dias: protocolo y codigo (cinco semillas) registrados ANTES de entrenar la 2a semilla
+31fc88c183bd212a941af946ddac50a54938636883c606d850ad28a4f33eda07 *PREREG_TODOS_LOS_DIAS.md
+5094d68882f4e026e34662c2cc3ada0669594501d1caa198cc2cc37874e9ddee *C:/tscmp/src/todos_los_dias.py
+2026-11-30T18:57:17Z

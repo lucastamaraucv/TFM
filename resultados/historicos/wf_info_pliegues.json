@@ -1,0 +1,107 @@
+{
+ "n_dias": 146,
+ "pliegues": {
+  "F1": {
+   "entrenamiento": {
+    "idx": [
+     0,
+     43
+    ],
+    "n_dias": 44,
+    "desde": "2023-05-16",
+    "hasta": "2023-08-10",
+    "filas_elegibles": 793878
+   },
+   "validacion": {
+    "idx": [
+     44,
+     58
+    ],
+    "n_dias": 15,
+    "desde": "2023-08-12",
+    "hasta": "2023-09-09",
+    "filas_elegibles": 212576
+   },
+   "prueba": {
+    "idx": [
+     59,
+     87
+    ],
+    "n_dias": 29,
+    "desde": "2023-09-11",
+    "hasta": "2023-11-06",
+    "filas_elegibles": 610708
+   },
+   "hueco_dias_calendario_entr_val": 2,
+   "hueco_dias_calendario_val_prueba": 2
+  },
+  "F2": {
+   "entrenamiento": {
+    "idx": [
+     0,
+     72
+    ],
+    "n_dias": 73,
+    "desde": "2023-05-16",
+    "hasta": "2023-10-07",
+    "filas_elegibles": 1253937
+   },
+   "validacion": {
+    "idx": [
+     73,
+     87
+    ],
+    "n_dias": 15,
+    "desde": "2023-10-09",
+    "hasta": "2023-11-06",
+    "filas_elegibles": 363225
+   },
+   "prueba": {
+    "idx": [
+     88,
+     116
+    ],
+    "n_dias": 29,
+    "desde": "2023-11-08",
+    "hasta": "2024-01-13",
+    "filas_elegibles": 802788
+   },
+   "hueco_dias_calendario_entr_val": 2,
+   "hueco_dias_calendario_val_prueba": 2
+  },
+  "F3": {
+   "entrenamiento": {
+    "idx": [
+     0,
+     101
+    ],
+    "n_dias": 102,
+    "desde": "2023-05-16",
+    "hasta": "2023-12-10",
+    "filas_elegibles": 1962593
+   },
+   "validacion": {
+    "idx": [
+     102,
+     116
+    ],
+    "n_dias": 15,
+    "desde": "2023-12-12",
+    "hasta": "2024-01-13",
+    "filas_elegibles": 457357
+   },
+   "prueba": {
+    "idx": [
+     117,
+     145
+    ],
+    "n_dias": 29,
+    "desde": "2024-01-15",
+    "hasta": "2024-03-29",
+    "filas_elegibles": 1085687
+   },
+   "hueco_dias_calendario_entr_val": 2,
+   "hueco_dias_calendario_val_prueba": 2
+  }
+ }
+}

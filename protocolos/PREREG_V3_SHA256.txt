@@ -1,0 +1,2 @@
+8880035e3bf26a72a531c03c1a09a5333089eac2ed3533be9eb51d175c799d5b *PREREG_V3_USO_ATENCION.md
+5ab62b8a3da3c12bb1fec4158f444882aff008b64e2c2eddf8a917cc1afd4243 *C:/tscmp/src/paso6_uso_atencion.py

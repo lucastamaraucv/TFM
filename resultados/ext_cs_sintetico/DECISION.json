@@ -1,0 +1,102 @@
+{
+ "manifiesto": "6eb7023843096a02304b1cd6091b4e937093662728b6fd75465dc7d0857c0028",
+ "entradas": {
+  "CS_s100101": {
+   "pesos": "c3323c7fdca16dae6d89928e632bb2a45ca6f1576b69bfeafe00eec683222e9a",
+   "json": "87ab002e84947d0ff67e520b8c9fbf13826011f8df63ef3586ebd05d88ff1c6d"
+  },
+  "CS_s100102": {
+   "pesos": "bef75dff3b4f779eaeb6678e4480731ff9145442e925f310c51515cdbb6a8046",
+   "json": "0a9c3b5aaeae7eaa292eb02963621231f6477d0b7df43a124bd2badba31db2d9"
+  },
+  "CS_s100103": {
+   "pesos": "33c8016d2b81b9bf0ddab08d8651d720f359c4613867295961dbbf3941ad3a3e",
+   "json": "e434f6c21a059fa5a567e7e5fb4d7a7d45d5f27c4d757e5f3e2c50aab8dffced"
+  },
+  "CS-R_s100101": {
+   "pesos": "3eb95a352d5a1e7f6e3f9d4e2d74b365e0cb1ea2606efb16be27735e91492fba",
+   "json": "a23c4985bd60ec6a5c2cd7e802b8a2335d9796b98871e3aed6c868599ac174d7"
+  },
+  "CS-R_s100102": {
+   "pesos": "e745134be8088b13cd50015a16597286d7a3ad7449b08c372b7653690e6ec2a4",
+   "json": "9ba4c675df661fd8e32982cd1972ea0920d6023fbfcf95c6c97f5f10ce63ab68"
+  },
+  "CS-R_s100103": {
+   "pesos": "c90f3d932da71b470eb0444c9b62aaf9bf675a668449f7c6eef1195f651bab13",
+   "json": "2009c80870da468751bbb7bc2a93d080e2f2d48fec6f26ee7c94bdce6d43e21c"
+  }
+ },
+ "auc": {
+  "CS_s100101": 0.8846072554588318,
+  "CS_s100102": 0.8840582370758057,
+  "CS_s100103": 0.8749056458473206,
+  "CS-R_s100101": 0.7749626636505127,
+  "CS-R_s100102": 0.778730571269989,
+  "CS-R_s100103": 0.777343213558197
+ },
+ "medias_CS": {
+  "auc": 0.8811903794606527,
+  "auc_P": 0.9021883805592855,
+  "auc_H": 0.899008313814799,
+  "auc_N": 0.5003956854343414,
+  "auc_z0": 0.7573137283325195,
+  "pos_aporte": 0.947878382893418,
+  "pos_atencion_media": 0.6682258603407952,
+  "lambda_P": 0.4159483015537262,
+  "lambda_H": 0.8875847260157267,
+  "lambda_N": 0.24984190364678702,
+  "signo_recuperado": 1.0,
+  "desv_N": 0.031159359340866406,
+  "auc_P_z0": 0.9025375644365946,
+  "pos_aporte_estricto": 0.947878382893418,
+  "auc_H_pesos_uniformes": 0.5830699404080709,
+  "mudas_P1": 4.0,
+  "mudas_P2": 1.0
+ },
+ "corr_lambda": {
+  "100101": 0.781901217695801,
+  "100102": 0.9249827811142958,
+  "100103": 0.9451758112415259
+ },
+ "criterios": {
+  "100101": {
+   "auc>=0,850": true,
+   "P>=0,870": true,
+   "H>=0,850": true,
+   "N en 0,48-0,52": true,
+   "localiza por aporte>=70%": true,
+   "corr perilla>=0,50": true,
+   "lambda H-P>=0,20": true,
+   "signo>=90%": true,
+   "desv N<=0,10": true,
+   "P(z0)>=0,870": true
+  },
+  "100102": {
+   "auc>=0,850": true,
+   "P>=0,870": true,
+   "H>=0,850": true,
+   "N en 0,48-0,52": true,
+   "localiza por aporte>=70%": true,
+   "corr perilla>=0,50": true,
+   "lambda H-P>=0,20": true,
+   "signo>=90%": true,
+   "desv N<=0,10": true,
+   "P(z0)>=0,870": true
+  },
+  "100103": {
+   "auc>=0,850": true,
+   "P>=0,870": true,
+   "H>=0,850": true,
+   "N en 0,48-0,52": true,
+   "localiza por aporte>=70%": true,
+   "corr perilla>=0,50": true,
+   "lambda H-P>=0,20": true,
+   "signo>=90%": true,
+   "desv N<=0,10": true,
+   "P(z0)>=0,870": true
+  }
+ },
+ "semillas_que_cumplen_todo": 3,
+ "CS-CS-R (>=0,05)": 0.10417822996775317,
+ "AVANZA_A_BTC": true
+}

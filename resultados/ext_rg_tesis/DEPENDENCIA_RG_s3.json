@@ -1,0 +1,36 @@
+{
+ "entera": [
+  0.9030201595587174,
+  0.902492127518708
+ ],
+ "pesos uniformes": [
+  0.901237652931552,
+  0.9013174185590748
+ ],
+ "solo sesgo temporal, sin contenido": [
+  0.901882932634929,
+  0.9015069732632358
+ ],
+ "atencion de otro ejemplo": [
+  0.9015111953623308,
+  0.9013153807353788
+ ],
+ "fuga sin contexto": [
+  0.8988391973420706,
+  0.8974902157559779
+ ],
+ "memoria 1 s": {
+  "retardo medio (pasos)": 8.1754,
+  "inverso de los pasos efectivos": 0.1321,
+  "peso del ultimo paso": 0.1732,
+  "variacion de la fuga en la ventana": 0.1108,
+  "tasa de disparo": 0.2478
+ },
+ "memoria 100 ms": {
+  "retardo medio (pasos)": 7.8137,
+  "inverso de los pasos efectivos": 0.1405,
+  "peso del ultimo paso": 0.1843,
+  "variacion de la fuga en la ventana": 0.0893,
+  "tasa de disparo": 0.1883
+ }
+}

@@ -1,0 +1,43 @@
+{
+ "tarea": "lejano",
+ "p": 1.0,
+ "semilla": 20269001,
+ "pared_s": 1124.4,
+ "acierto_regla_normal": 1.0,
+ "k": {
+  "1_uniforme": {
+   "acierto_regla": 1.0,
+   "cambio_de_clase_vs_normal": 0.0
+  },
+  "1_permutada": {
+   "acierto_regla": 1.0,
+   "cambio_de_clase_vs_normal": 0.0
+  },
+  "10_uniforme": {
+   "acierto_regla": 0.4984999895095825,
+   "cambio_de_clase_vs_normal": 0.5015000104904175
+  },
+  "10_permutada": {
+   "acierto_regla": 0.5615000128746033,
+   "cambio_de_clase_vs_normal": 0.43849998712539673
+  },
+  "32_uniforme": {
+   "acierto_regla": 0.4984999895095825,
+   "cambio_de_clase_vs_normal": 0.5015000104904175
+  },
+  "32_permutada": {
+   "acierto_regla": 0.5615000128746033,
+   "cambio_de_clase_vs_normal": 0.43849998712539673
+  },
+  "dif_logits_10_vs_32_uniforme": {
+   "max": 3.814697265625e-06,
+   "media": 1.3628006456656294e-07,
+   "cambio_de_clase": 0.0
+  },
+  "dif_logits_10_vs_32_permutada": {
+   "max": 6.198883056640625e-06,
+   "media": 5.473971214087214e-07,
+   "cambio_de_clase": 0.0
+  }
+ }
+}

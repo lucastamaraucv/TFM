@@ -1,0 +1,63 @@
+--- N3q20
+BIEN  los 11 últimos segundos quedan idénticos
+BIEN  cambian exactamente 4 casillas por ejemplo, a ±2,75
+BIEN  ningún valor real de esos canales llega a 2,75
+BIEN  el sorteo no depende del lote
+BIEN  monedas equilibradas y en segundos distintos
+BIEN  sitios de 11 a 31 s repartidos por igual
+BIEN  la moneda decide el 20.0 % de las respuestas
+BIEN  la moneda no dice nada de la respuesta real (AUC 0.5004)
+BIEN  las cuatro monedas valen más o menos lo mismo: 0.246 0.238 0.251 0.264
+BIEN  con los 11 últimos segundos no se adivina la moneda (AUC 0.501)
+      sin ver la moneda 0.8157 | viéndola 0.8374 | premio +0.0218
+BIEN  el premio existe
+--- N2q20
+BIEN  los 11 últimos segundos quedan idénticos
+BIEN  cambian exactamente 1 casillas por ejemplo, a ±2,75
+BIEN  ningún valor real de esos canales llega a 2,75
+BIEN  el sorteo no depende del lote
+BIEN  monedas equilibradas y en segundos distintos
+BIEN  sitios de 11 a 31 s repartidos por igual
+BIEN  la moneda decide el 20.0 % de las respuestas
+BIEN  la moneda no dice nada de la respuesta real (AUC 0.5002)
+BIEN  con los 11 últimos segundos no se adivina la moneda (AUC 0.497)
+      sin ver la moneda 0.8151 | viéndola 0.8372 | premio +0.0221
+BIEN  el premio existe
+--- TRq20
+BIEN  los 11 últimos segundos quedan idénticos
+BIEN  cambian exactamente 4 casillas por ejemplo, a ±2,75
+BIEN  ningún valor real de esos canales llega a 2,75
+BIEN  el sorteo no depende del lote
+BIEN  monedas equilibradas y en segundos distintos
+BIEN  sitios de 11 a 31 s repartidos por igual
+BIEN  la moneda decide el 20.0 % de las respuestas
+BIEN  la moneda no dice nada de la respuesta real (AUC 0.5004)
+BIEN  las cuatro monedas valen más o menos lo mismo: 0.246 0.238 0.251 0.264
+BIEN  con los 11 últimos segundos no se adivina la moneda (AUC 0.500)
+      sin ver la moneda 0.8155 | viéndola 0.7988 | premio -0.0166
+BIEN  en la trampa, hacer caso a la moneda perjudica
+--- N3q10
+BIEN  los 11 últimos segundos quedan idénticos
+BIEN  cambian exactamente 4 casillas por ejemplo, a ±2,75
+BIEN  ningún valor real de esos canales llega a 2,75
+BIEN  el sorteo no depende del lote
+BIEN  monedas equilibradas y en segundos distintos
+BIEN  sitios de 11 a 31 s repartidos por igual
+BIEN  la moneda decide el 10.0 % de las respuestas
+BIEN  la moneda no dice nada de la respuesta real (AUC 0.5004)
+BIEN  las cuatro monedas valen más o menos lo mismo: 0.246 0.238 0.251 0.264
+BIEN  con los 11 últimos segundos no se adivina la moneda (AUC 0.503)
+      sin ver la moneda 0.8548 | viéndola 0.8606 | premio +0.0059
+BIEN  el premio existe
+--- N1q20
+BIEN  los 11 últimos segundos quedan idénticos
+BIEN  cambian exactamente 1 casillas por ejemplo, a ±2,75
+BIEN  ningún valor real de esos canales llega a 2,75
+BIEN  el sorteo no depende del lote
+BIEN  monedas equilibradas y en segundos distintos
+BIEN  la moneda decide el 20.0 % de las respuestas
+BIEN  la moneda no dice nada de la respuesta real (AUC 0.5002)
+BIEN  con los 11 últimos segundos no se adivina la moneda (AUC 0.500)
+      sin ver la moneda 0.8151 | viéndola 0.8372 | premio +0.0221
+BIEN  el premio existe
+TODO BIEN

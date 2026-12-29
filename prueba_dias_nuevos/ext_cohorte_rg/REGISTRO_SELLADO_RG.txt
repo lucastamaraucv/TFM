@@ -1,0 +1,7 @@
+# Registro de sellado de las reglas de RG y de la aclaración
+Versión 1: 23/12/2026 23:07:15 de Perú (24/12/2026 04:07:16 UTC)
+Estado en ese momento: prueba de RG en 84 días con 15 de 27 redes entrenadas y sin evaluar. Sp y A con los datos de RG, sin entrenar. Ningún dato desde el 25/12/2026 UTC existe todavía.
+Revisión previa: ronda 125, con seis cambios aplicados.
+04d0c7a21991be56f62342606325ddb7696a5ebb6aa55910804b0f64cb410926 *DECISION_AUTOR_23-12.md
+7cca4532630b5da024cc04d87d0960839f110e4b42fe0a4049e48f81ba25b2d9 *PROTOCOLO_COHORTE_RG_23-12.md
+0a12d50ebca516a3836f38a3758ecb61778489a12198e9f4b8fc7bea90772520 *ACLARACION_23-12.md

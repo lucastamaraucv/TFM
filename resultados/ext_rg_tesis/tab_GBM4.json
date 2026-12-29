@@ -1,0 +1,8 @@
+{
+ "modelo": "GBM4",
+ "filas": 4035089,
+ "variables": 113,
+ "auc_parada": 0.8613829124196004,
+ "min": 3.9,
+ "sha": "edfc3da8447e827a21e3fd1cdaae1dbc659097a072ead986cd0705802672c507"
+}

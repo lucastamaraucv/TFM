@@ -1,0 +1,8 @@
+{
+ "python": "3.12.10",
+ "torch": "2.14.1+cpu",
+ "numpy": "2.2.6",
+ "sklearn": "1.9.1",
+ "so": "Windows-11-10.0.26300-SP0",
+ "procesador": "Intel64 Family 6 Model 197 Stepping 2, GenuineIntel"
+}

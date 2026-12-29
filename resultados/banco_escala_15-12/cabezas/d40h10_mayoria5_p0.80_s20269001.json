@@ -1,0 +1,83 @@
+{
+ "config": "d40h10",
+ "dm": 40,
+ "cabezas": 10,
+ "tarea": "mayoria5",
+ "p": 0.8,
+ "semilla": 20269001,
+ "parametros": 16210,
+ "pasos": 4000,
+ "puntos": [
+  {
+   "pasos": 625,
+   "N": 20000,
+   "acierto_regla": 0.9295499920845032,
+   "acierto_ruidosa": 0.7626000046730042,
+   "auc_ruidosa": 0.7965032062051971,
+   "auc_regla": 0.9885579865749328
+  },
+  {
+   "pasos": 3125,
+   "N": 100000,
+   "acierto_regla": 1.0,
+   "acierto_ruidosa": 0.8039500117301941,
+   "auc_ruidosa": 0.803685060843894,
+   "auc_regla": 1.0
+  },
+  {
+   "pasos": 4000,
+   "N": 128000,
+   "acierto_regla": 1.0,
+   "acierto_ruidosa": 0.8039500117301941,
+   "auc_ruidosa": 0.8020954941116232,
+   "auc_regla": 1.0
+  }
+ ],
+ "historial": [
+  [
+   0,
+   0.6613
+  ],
+  [
+   500,
+   0.5881
+  ],
+  [
+   1000,
+   0.4027
+  ],
+  [
+   1500,
+   0.6213
+  ],
+  [
+   2000,
+   0.4493
+  ],
+  [
+   2500,
+   0.6282
+  ],
+  [
+   3000,
+   0.3833
+  ],
+  [
+   3500,
+   0.784
+  ]
+ ],
+ "pared_s": 2738.4,
+ "uniforme": {
+  "acierto_regla": 0.6355999708175659,
+  "acierto_ruidosa": 0.583549976348877,
+  "auc_ruidosa": 0.613129155265937,
+  "auc_regla": 0.6830970308495534
+ },
+ "permutada": {
+  "acierto_regla": 0.5575000047683716,
+  "acierto_ruidosa": 0.5363500118255615,
+  "auc_ruidosa": 0.5463966043826805,
+  "auc_regla": 0.570455331737766
+ }
+}

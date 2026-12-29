@@ -1,0 +1,9 @@
+# Python 3.12.10, solo CPU. Versiones del entorno del autor.
+numpy==2.2.6
+scipy==1.18.1
+pandas==2.3.3
+scikit-learn==1.9.1
+joblib==1.6.0
+numba==0.61.2
+torch==2.14.1
+requests==2.34.2

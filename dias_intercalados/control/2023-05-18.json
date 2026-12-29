@@ -1,0 +1,31 @@
+{
+ "dia": "2023-05-18",
+ "sha256_bookTicker": "04c723c741bfd21e73428e2d26bd539ae1b5b98cc5ca7b8dbd23f4a4495ea9e2",
+ "sha256_aggTrades": "c64e039e3dd8030fc69fa0eb199d198a54e6d5bcaccd3b502dab7cba12188992",
+ "constructor": "construir_impares.py sobre seg_fase0.malla_ext (congelado)",
+ "controles_aggTrades": {
+  "n": 1380768,
+  "retrocesos": 0,
+  "fuera_del_dia": 0,
+  "cantidad_no_valida": 0,
+  "ids_repetidos": 0
+ },
+ "sha256_npz": "37fed9e881cfb9f706dcf52b87e7dbd0df96465d9d0dc6e0aee8fdd2b21d35cb",
+ "actualizaciones": 11262224,
+ "validas": 11262224,
+ "filas_validas_por_h": {
+  "1": 86279,
+  "5": 86275,
+  "30": 86250,
+  "60": 86220,
+  "300": 85980
+ },
+ "empates_por_h": {
+  "1": 60294,
+  "5": 29710,
+  "30": 4024,
+  "60": 1090,
+  "300": 228
+ },
+ "segundos": 38.5
+}

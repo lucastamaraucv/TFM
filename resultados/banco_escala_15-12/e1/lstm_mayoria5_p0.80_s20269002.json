@@ -1,0 +1,26 @@
+{
+ "red": "lstm",
+ "tarea": "mayoria5",
+ "p": 0.8,
+ "semilla": 20269002,
+ "parametros": 11569,
+ "puntos": [
+  {
+   "pasos": 4000,
+   "N": 128000,
+   "acierto_regla": 0.4966000020503998,
+   "acierto_ruidosa": 0.49869999289512634,
+   "auc_ruidosa": 0.49775525482552263,
+   "auc_regla": 0.4990204198763981
+  },
+  {
+   "pasos": 12500,
+   "N": 400000,
+   "acierto_regla": 0.5031999945640564,
+   "acierto_ruidosa": 0.5012999773025513,
+   "auc_ruidosa": 0.4997462432846046,
+   "auc_regla": 0.49334925758559073
+  }
+ ],
+ "pared_s": 119.6
+}

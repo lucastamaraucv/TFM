@@ -1,0 +1,9 @@
+PRERREGISTRO R53/R54 sellado 19/12/2026 20:03:39
+sha256 00_preregistro_r53_r54.md: c66c5990116e42cb17d32c5dfd4c9cb4789262cd9c302a119e475af7fd5a481b
+sha256 diag_gradientes.py: 10d97a605090acb3f8493d4d6e36433b464459b0e05133b62d10547dafd6277a
+sha256 DIAG_GRADIENTES.json: 4b217354dd303827c20c5a7cd9108782ce3b245e2593e48410d273e819d61fba
+estado EVALUACION_R43.json en el momento del sellado: ls: cannot access '/c/tscmp/out/ext_r43/EVALUACION_R43.json': No such file or directory
+ultimas lineas jobs_r43.log:
+OK_R43 A1 20264022 19/12_19:10:37
+OK_R43 A1 20265022 19/12_20:00:20
+TANDA_R43_ENTRENAMIENTOS_FIN 19/12_20:00:20 ok=16 falla=0

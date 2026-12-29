@@ -1,0 +1,43 @@
+{
+ "tarea": "tramo11",
+ "p": 1.0,
+ "semilla": 20269001,
+ "pared_s": 1128.2,
+ "acierto_regla_normal": 0.9983500242233276,
+ "k": {
+  "1_uniforme": {
+   "acierto_regla": 0.9952499866485596,
+   "cambio_de_clase_vs_normal": 0.005499999970197678
+  },
+  "1_permutada": {
+   "acierto_regla": 0.9749000072479248,
+   "cambio_de_clase_vs_normal": 0.025049999356269836
+  },
+  "10_uniforme": {
+   "acierto_regla": 0.7603499889373779,
+   "cambio_de_clase_vs_normal": 0.23899999260902405
+  },
+  "10_permutada": {
+   "acierto_regla": 0.7171499729156494,
+   "cambio_de_clase_vs_normal": 0.2825999855995178
+  },
+  "32_uniforme": {
+   "acierto_regla": 0.7603499889373779,
+   "cambio_de_clase_vs_normal": 0.23899999260902405
+  },
+  "32_permutada": {
+   "acierto_regla": 0.7171499729156494,
+   "cambio_de_clase_vs_normal": 0.2825999855995178
+  },
+  "dif_logits_10_vs_32_uniforme": {
+   "max": 8.58306884765625e-06,
+   "media": 5.940705705143046e-07,
+   "cambio_de_clase": 0.0
+  },
+  "dif_logits_10_vs_32_permutada": {
+   "max": 1.1682510375976562e-05,
+   "media": 6.750285592715954e-07,
+   "cambio_de_clase": 0.0
+  }
+ }
+}

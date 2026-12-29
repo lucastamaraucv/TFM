@@ -1,0 +1,13 @@
+# 24/12/2026 17:56:34 hora de Perú
+6d2134e32b3fae1d9dd21416041efafe28968f9c563766d078df4c3d92cf9232 *C:/tscmp/ext_memoria/00_reglas_memoria.md
+4dacad53f88cef9c5e8ce5fb89cb98703aad97ad7a9e109d275bd244765de371 *C:/tscmp/ext_memoria/sin_memoria.py
+cdd0971f9247572f8aacc08e198000fda3fb9da3bc2e47c59399d943d0da6a75 *C:/tscmp/ext_memoria/entrenar_memoria.py
+49e5a1a5642092419ccbdc2e8e56481975ae629655b8f7da8432c37984883d3b *C:/tscmp/ext_memoria/evaluar_memoria.py
+46fff30778ed6381ff064855a3d6b65243cdae68431cac47f167ca93525c3e3b *C:/tscmp/ext_memoria/sellar_memoria.py
+daff570a5020253353273dc6d583b677a102cd1b575e7cdfead4bf1f8f789d7a *C:/tscmp/ext_memoria/probar_memoria.py
+e4f7e83174aff5c3e7835c32353ce7c0f852c80bfe2372ecef2ea9bc77d88568 *C:/tscmp/ext_memoria/mide_inicio.py
+4807e217abbf045456e70e8b6e8be0b27c13ac30aaab98add1f904654f248fdd *C:/tscmp/ext_memoria/lanzar_memoria.py
+a20a397ec319b3b87d0504b22a53b8004f6770ef5fff03603ddec657f85f59f5 *C:/tscmp/ext_rg_tesis/redes_rg.py
+e6ead642964d1befb707f5ece33a247f2147e3639cf88f9aa1bf80eebe2162f7 *C:/tscmp/ext_rg_tiempo/SHA256SUMS.txt
+9ac4e741e2875364cae01f4ad4a466f6239c2e8c1673ca4d58a738c42f310810 *C:/tscmp/out/ext_rg_tiempo/pred_c3.npz
+4d64c03ba53a99000bb8e141a3d2ab902a9dc432638e7e9bfbb4b3dae876da9c *C:/tscmp/out/ext_rg_tiempo/EVALUACION_TIEMPO.json

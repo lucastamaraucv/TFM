@@ -1,0 +1,9 @@
+| 24/12 19:51 | c3 | RG-Sp-SM | 201 | 60 | 0.002 | 57803 | corte final, sin AUC aquí | 8.8 |
+| 24/12 19:54 | c3 | RG-R-SM | 201 | 60 | 0.002 | 54531 | corte final, sin AUC aquí | 10.6 |
+| 24/12 19:54 | c3 | RG-Sp-SM | 202 | 60 | 0.002 | 57803 | corte final, sin AUC aquí | 9.7 |
+| 24/12 20:02 | c3 | RG-R-SM | 202 | 60 | 0.002 | 54531 | corte final, sin AUC aquí | 10.9 |
+| 24/12 20:04 | c3 | RG-Sp-SM | 203 | 60 | 0.002 | 57803 | corte final, sin AUC aquí | 9.9 |
+| 24/12 20:08 | c3 | RG-R-SM | 203 | 60 | 0.002 | 54531 | corte final, sin AUC aquí | 12.6 |
+| 24/12 20:21 | c3 | RG-R | 201 | 60 | 0.002 | 54531 | corte final, sin AUC aquí | 18.5 |
+| 24/12 20:23 | c3 | RG-R | 202 | 60 | 0.002 | 54531 | corte final, sin AUC aquí | 18.2 |
+| 24/12 20:25 | c3 | RG-R | 203 | 60 | 0.002 | 54531 | corte final, sin AUC aquí | 16.2 |

@@ -1,0 +1,26 @@
+{
+ "red": "gru",
+ "tarea": "continuo2",
+ "p": 0.8,
+ "semilla": 20269002,
+ "parametros": 11341,
+ "puntos": [
+  {
+   "pasos": 4000,
+   "N": 128000,
+   "acierto_regla": 0.4972499907016754,
+   "acierto_ruidosa": 0.49935001134872437,
+   "auc_ruidosa": 0.49894075871831806,
+   "auc_regla": 0.49508857776262954
+  },
+  {
+   "pasos": 12500,
+   "N": 400000,
+   "acierto_regla": 0.965149998664856,
+   "acierto_ruidosa": 0.7779499888420105,
+   "auc_ruidosa": 0.7978090303489267,
+   "auc_regla": 0.9968818073119421
+  }
+ ],
+ "pared_s": 251.7
+}

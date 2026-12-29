@@ -1,0 +1,9 @@
+{
+ "corte": "c3",
+ "modelo": "ET",
+ "manifiesto": "e6ead642964d1befb707f5ece33a247f2147e3639cf88f9aa1bf80eebe2162f7",
+ "filas_entrenamiento": 1000000,
+ "variables": 113,
+ "sha_predicciones": "a517bd1ef0610458ae9549e8d018b61afa7c2d2b3e2d78c3326af6f4faa0f535",
+ "min": 2.4
+}

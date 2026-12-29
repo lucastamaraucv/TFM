@@ -1,0 +1,14 @@
+{
+ "corte": "c2",
+ "red": "RG-S",
+ "semilla": 202,
+ "manifiesto": "e6ead642964d1befb707f5ece33a247f2147e3639cf88f9aa1bf80eebe2162f7",
+ "sha_pesos": "95027a7ad468c641f73089dfb3fe121678f702e7db447aeb25ce19c4c74ccbb0",
+ "datos": {
+  "filas_fin.npz": "a656ec3c355abfd6f47012efd95d3e7e4ca44865e54132e1e91c54aa2e7ce46e",
+  "X21.npy": "59ae1a9639dc6a28f8966703c1a9a09789d3259cecee4c52348b5ee6acba6dae",
+  "fino2.npy": "4b87384e7622f504ba7ae7b001d37bfc435e362982ad56e21bf82b39af9f95f1",
+  "qf.npy": "d0770c48a89e6c9609a840c7a4b808187c16cb256873aa8773e64c72eef15c24"
+ },
+ "hora": "23/12/2026 22:53:51"
+}

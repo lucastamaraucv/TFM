@@ -1,0 +1,37 @@
+{
+ "redes": {
+  "red": "RG",
+  "gemela": "RG-R",
+  "gru": "GRU2eg",
+  "gru2": "GRU2e",
+  "cs": "CS10"
+ },
+ "semillas": [
+  101,
+  102,
+  103
+ ],
+ "epocas": 60,
+ "lr": 0.002,
+ "etiqueta": "fin",
+ "rival": {
+  "GRU2e": 0.9024670542771538,
+  "GRU2eg": 0.9026400676889711
+ },
+ "huellas": {
+  "02_enmienda_final.md": "801e3e597a5b30b29297fb3df6ed83997eac571d3add51b78bc7f6268eab0138",
+  "red_micro.py": "460e28bcc694d2fb492d613b82518a3d99628297bf53910a765a5910a06e148e",
+  "recurrente.py": "9426abb65a8fa532aba96cd31aabb1006dbc9045d7c4366399a94655260c8e79",
+  "rapido.py": "1ecab3bd06e7f22b5e615c2ff8dc1083d9faaa4c75998a0d8a19885b8e5c88f3",
+  "gru_rapida.py": "ac9cb7c9fd13085531baddb4bc9d16c1ebc7f16a102ed02a4b215480c4b7e025",
+  "entrenar_micro.py": "7f9b36c496e21e64006e74678fe82b574fde31290f997d0d16b7894732db88d0",
+  "evaluar_final.py": "a77c60843be21d62b70517f932f88b1264c5e238d592f3a9d3495bd839d28317"
+ },
+ "datos": {
+  "X21.npy": "e83478a86f5f5b4792ecdaed5ca3d89bb2cd72216439eff1b37025b21a9a760e",
+  "fino2.npy": "127f7437c6438f7901032186ccd869fddcd83440e18d09436f8ca35b5fce9154",
+  "filas_fin.npz": "190150138c9bf1aa026be4e0a40f75e4eb35b430a61f2c59f25ad76664316694",
+  "qf.npy": "209bbde24d98c4ebaddb171971b940c6eea763669cb479dd35db0e64f1d9ed72"
+ },
+ "hora": "23/12/2026 02:59:15"
+}
