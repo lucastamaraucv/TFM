@@ -17,6 +17,7 @@ Aquí están los programas de los experimentos, los protocolos con sus sumas de 
 | `prueba_dias_nuevos/` | Reglas y programas de las pruebas con días nuevos, fijados antes de abrir los datos |
 | `protocolos/` | Protocolos del análisis principal y sus sumas |
 | `resultados/` | Resultados en JSON, CSV y Markdown |
+| `trabajo_previo_TS-LIF/` | Archivos del trabajo previo del autor que se citan en los Anexos A y B de la memoria |
 
 ## Nombres de la memoria y del código
 
